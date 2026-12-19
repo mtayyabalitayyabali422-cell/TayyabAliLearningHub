@@ -353,12 +353,23 @@ document.getElementById('guestBtn').onclick = function() {
   document.getElementById('loginModal').style.display = 'none';
 };
 
+// Login button par click karne se login popup khulega
+const loginBtns = Array.from(document.querySelectorAll('button, a')).filter(el => el.textContent.trim().toLowerCase() === 'login');
+loginBtns.forEach(btn => {
+  btn.onclick = function() {
+    document.getElementById('loginModal').style.display = 'flex';
+  };
+});
+
+// Later button par click karne se popup band/skip hoga
 const topLaterBtn = document.getElementById('laterBtn');
 if (topLaterBtn) {
   topLaterBtn.onclick = function() {
-    document.getElementById('loginModal').style.display = 'flex';
+    document.getElementById('loginModal').style.display = 'none';
   };
 }
+
+
   </script>
 </body>
 </html>
