@@ -353,23 +353,45 @@ document.getElementById('guestBtn').onclick = function() {
   document.getElementById('loginModal').style.display = 'none';
 };
 
-// Login button par click karne se login popup khulega
-const loginBtns = Array.from(document.querySelectorAll('button, a')).filter(el => el.textContent.trim().toLowerCase() === 'login');
-loginBtns.forEach(btn => {
-  btn.onclick = function() {
-    document.getElementById('loginModal').style.display = 'flex';
+// 1. Popup ke andar wale green Login button ka asli submit action
+const modalLoginBtn = document.querySelector('#loginModal button:not(#guestBtn)');
+if (modalLoginBtn) {
+  modalLoginBtn.onclick = function(e) {
+    e.preventDefault();
+    const name = document.getElementById('loginName').value.trim();
+    const contact = document.getElementById('loginContact').value.trim();
+    const pass = document.getElementById('loginPass').value.trim();
+
+    if (!name || !contact || !pass) {
+      alert('براہ کرم اپنا نام، ای میل یا فون نمبر، اور پاس ورڈ لکھیں۔');
+      return;
+    }
+
+    document.getElementById('loginModal').style.display = 'none';
+    const topLoginBtn = Array.from(document.querySelectorAll('button, a')).find(
+      el => el.textContent.trim().toLowerCase() === 'login' && !el.closest('#loginModal')
+    );
+    if (topLoginBtn) topLoginBtn.textContent = 'Hi, ' + name;
+    alert('آپ کامیابی سے لاگ ان ہو گئے ہیں! خوش آمدید ' + name);
   };
+}
+
+// 2. Upar header wale Login button par popup kholna
+Array.from(document.querySelectorAll('button, a')).forEach(btn => {
+  if (btn.textContent.trim().toLowerCase() === 'login' && !btn.closest('#loginModal')) {
+    btn.onclick = function() {
+      document.getElementById('loginModal').style.display = 'flex';
+    };
+  }
 });
 
-// Later button par click karne se popup band/skip hoga
+// 3. Upar wale Later button par popup band karna
 const topLaterBtn = document.getElementById('laterBtn');
 if (topLaterBtn) {
   topLaterBtn.onclick = function() {
     document.getElementById('loginModal').style.display = 'none';
   };
 }
-
-
   </script>
 </body>
 </html>
