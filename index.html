@@ -265,7 +265,16 @@
     </main>
   </div>
   <footer><p class="contact">Contact Now: <a class="footer-link" href="tel:+923056305357">03056305357</a></p><p><a class="footer-link" href="https://www.tiktok.com/@qeemti_alfaz" target="_blank" rel="noopener">Come Here — @qeemti_alfaz</a></p><p>&copy; 2026 Tayyab Ali Learning Hub</p></footer>
-  <div class="modal" id="loginModal"><div class="modal-card"><h2>Login</h2><input id="loginName" placeholder="Full name"><input id="loginPhone" type="tel" placeholder="Phone number"><input id="loginEmail" type="email" placeholder="Email"><input id="loginPassword" type="password" placeholder="Password"><button class="btn btn-primary" onclick="login()">Login</button><div class="later" onclick="closeLogin()">Later — continue as guest</div></div></div>
+  <div class="modal" id="loginModal">
+  <div class="modal-card">
+    <h2>Login</h2>
+    <input id="loginName" type="text" placeholder="Full Name">
+    <input id="loginContact" type="text" placeholder="Email or Phone number">
+    <input id="loginPass" type="password" placeholder="Password">
+    <button class="btn btn-primary" id="loginSubmit">Login</button>
+    <button class="btn btn-outline" id="guestBtn">Later — continue as guest</button>
+  </div>
+</div>
   <script>
     const lessons={
       Excel:[
