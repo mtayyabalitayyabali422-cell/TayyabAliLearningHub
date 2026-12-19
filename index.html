@@ -352,8 +352,21 @@
 document.getElementById('guestBtn').onclick = function() {
   document.getElementById('loginModal').style.display = 'none';
 };
+// 0. Page khulte hi check karein ke user pehle se login to nahi hai
+window.addEventListener('DOMContentLoaded', () => {
+  const savedUser = localStorage.getItem('loggedInUser');
+  const loginModal = document.getElementById('loginModal');
+  const topLoginBtn = Array.from(document.querySelectorAll('button, a')).find(
+    el => el.textContent.trim().toLowerCase() === 'login' && !el.closest('#loginModal')
+  );
 
-// 1. Popup ke andar wale green Login button ka asli submit action
+  if (savedUser) {
+    if (loginModal) loginModal.style.display = 'none';
+    if (topLoginBtn) topLoginBtn.textContent = 'Hi, ' + savedUser;
+  }
+});
+
+// 1. Popup ke andar wale green Login button ka submit action + localStorage mein save karna
 const modalLoginBtn = document.querySelector('#loginModal button:not(#guestBtn)');
 if (modalLoginBtn) {
   modalLoginBtn.onclick = function(e) {
@@ -366,6 +379,9 @@ if (modalLoginBtn) {
       alert('براہ کرم اپنا نام، ای میل یا فون نمبر، اور پاس ورڈ لکھیں۔');
       return;
     }
+
+    // Naam ko browser mein hamesha ke liye save kar dein
+    localStorage.setItem('loggedInUser', name);
 
     document.getElementById('loginModal').style.display = 'none';
     const topLoginBtn = Array.from(document.querySelectorAll('button, a')).find(
