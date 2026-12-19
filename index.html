@@ -627,39 +627,9 @@ const fullOfficeLessons = {
     <p><strong>Mailings Tab (5 Groups):</strong> <em>Create</em> (Envelopes, Labels), <em>Start Mail Merge</em> (Ek letter ko hazaron logon ke naam bhejna), <em>Write & Insert Fields</em>, <em>Preview Results</em>, aur <em>Finish</em>.<br>
     <strong>Review Tab (7 Groups):</strong> <em>Proofing</em> (Spelling & Grammar, Word Count), <em>Speech</em> (Read Aloud), <em>Accessibility</em>, <em>Language</em> (Translate), <em>Comments</em>, <em>Tracking</em> (Track Changes), aur <em>Protect</em> (Restrict Editing).<br>
     <strong>View Tab (5 Groups):</strong> <em>Views</em> (Read Mode, Print Layout, Web Layout), <em>Immersive</em>, <em>Page Movement</em> (Vertical/Side to Side), <em>Show</em> (Ruler, Gridlines, Navigation Pane), aur <em>Zoom</em>.</p>
-  `
+
 };
 
-// Card aur Tab dono par click karne se MS Office page khule aur lessons dikhein
-window.openOffice = function(subject) {
-  const msofficeNav = document.querySelector('.sidebar .nav-btn[data-page="msoffice"]');
-  if (msofficeNav && !msofficeNav.classList.contains('active')) {
-    msofficeNav.click();
-  }
-
-  const panel = document.getElementById('lessonPanel');
-  if (panel && fullOfficeLessons[subject]) {
-Use code with caution.
-panel.innerHTML = fullOfficeLessons[subject];
-}
-document.querySelectorAll('#officeTabs .tab-btn').forEach(btn => {
-btn.classList.toggle('active', btn.dataset.office === subject);
-});
-window.scrollTo({ top: 0, behavior: 'smooth' });
-};
-// MS Office ke andar Excel, PowerPoint, Word tabs par click listener lagana
-document.querySelectorAll('#officeTabs .tab-btn').forEach(btn => {
-btn.onclick = function() {
-window.openOffice(this.dataset.office);
-};
-});
-// Page load hone par Excel ka data pehle se ready rakhna (bina page badle)
-window.addEventListener('DOMContentLoaded', () => {
-const panel = document.getElementById('lessonPanel');
-if (panel) {
-panel.innerHTML = fullOfficeLessons['Excel'];
-}
-});
   </script>
 </body>
 </html>
