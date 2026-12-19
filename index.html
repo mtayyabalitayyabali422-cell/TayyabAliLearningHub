@@ -460,10 +460,92 @@ if (topLaterBtn) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
-
-  navBtns.forEach(btn => btn.addEventListener('click', () => setTimeout(refreshButtons, 50)));
+navBtns.forEach(btn => btn.addEventListener('click', () => setTimeout(refreshButtons, 50)));
   refreshButtons();
 })();
+// MS Office Complete Lessons (Excel, PowerPoint, Word - All Bars & Tabs)
+const fullOfficeLessons = {
+  Excel: `
+    <h3>Excel Lessons (Complete Bars & Tabs Guide)</h3>
+
+    <h4>Lesson 1: Excel Window ke 4 Main Bars</h4>
+    <p><strong>1. Title Bar:</strong> Sab se upar wali patti jahan file ka naam aur Quick Access Toolbar (Save, Undo, Redo) hota hai.<br>
+    <strong>2. Ribbon:</strong> Title bar ke neeche chaudi patti jahan saare Tabs aur unke andar ke Groups/Bars hote hain.<br>
+    <strong>3. Formula Bar:</strong> Ribbon ke neeche jahan Name Box (cell address jaise A1) aur formula likhne ki jagah hoti hai.<br>
+    <strong>4. Status Bar:</strong> Sab se neeche wali patti jahan Sheet tabs, Zoom slider, aur selected cells ka Sum/Average dikhta hai.</p>
+
+    <h4>Lesson 2: File Menu & Home Tab (7 Groups)</h4>
+    <p><strong>File Menu:</strong> New, Open, Save/Save As, Print, Export (PDF), aur Excel Options.<br>
+    <strong>Home Tab Groups:</strong> (1) <em>Clipboard</em> (Cut, Copy, Paste, Format Painter), (2) <em>Font</em> (Style, Size, Bold, Borders, Color), (3) <em>Alignment</em> (Left/Center/Right, Wrap Text, Merge & Center), (4) <em>Number</em> (Currency, %, Date, Decimals), (5) <em>Styles</em> (Conditional Formatting, Table Styles), (6) <em>Cells</em> (Insert/Delete Rows & Columns, Format), (7) <em>Editing</em> (AutoSum, Fill, Sort & Filter, Find & Select).</p>
+
+    <h4>Lesson 3: Insert Tab (9 Groups) & Page Layout Tab (5 Groups)</h4>
+    <p><strong>Insert Tab:</strong> (1) <em>Tables</em> (PivotTable, Table), (2) <em>Illustrations</em> (Pictures, Shapes, Icons), (3) <em>Charts</em> (Column, Line, Pie, Bar), (4) <em>Sparklines</em> (Mini cell charts), (5) <em>Filters</em> (Slicer, Timeline), (6) <em>Links</em> (Hyperlink), (7) <em>Text</em> (Text Box, Header & Footer), (8) <em>Symbols</em> (Equations, Symbols).<br>
+    <strong>Page Layout Tab:</strong> (1) <em>Themes</em>, (2) <em>Page Setup</em> (Margins, Orientation, Size, Print Area), (3) <em>Scale to Fit</em> (Width/Height 1 page par fit karna), (4) <em>Sheet Options</em> (Gridlines & Headings), (5) <em>Arrange</em>.</p>
+
+    <h4>Lesson 4: Formulas Tab (4 Groups) & Data Tab (6 Groups)</h4>
+    <p><strong>Formulas Tab:</strong> (1) <em>Function Library</em> (AutoSum, Logical IF, Text, Date, VLOOKUP/XLOOKUP, Math), (2) <em>Defined Names</em>, (3) <em>Formula Auditing</em> (Trace Precedents, Show Formulas), (4) <em>Calculation</em> (Automatic/Manual).<br>
+    <strong>Data Tab:</strong> (1) <em>Get & Transform Data</em> (Web/CSV import), (2) <em>Queries & Connections</em>, (3) <em>Sort & Filter</em>, (4) <em>Data Tools</em> (Text to Columns, Flash Fill Ctrl+E, Remove Duplicates, Data Validation), (5) <em>Forecast</em> (Goal Seek), (6) <em>Outline</em> (Group, Subtotal).</p>
+
+    <h4>Lesson 5: Review, View, aur Help Tabs</h4>
+    <p><strong>Review Tab (6 Groups):</strong> <em>Proofing</em> (Spelling), <em>Accessibility</em>, <em>Insights</em>, <em>Language</em> (Translate), <em>Comments</em>, aur <em>Protect</em> (Protect Sheet/Workbook with password).<br>
+    <strong>View Tab (5 Groups):</strong> <em>Workbook Views</em> (Normal, Page Break), <em>Show</em> (Gridlines, Formula Bar), <em>Zoom</em>, <em>Window</em> (Freeze Panes, Split), aur <em>Macros</em>.<br>
+    <strong>Help Tab:</strong> Help, Contact Support, aur Show Training.</p>
+  `,
+
+  PowerPoint: `
+    <h3>PowerPoint Lessons (Complete Bars & Tabs Guide)</h3>
+
+    <h4>Lesson 1: PowerPoint Window ke 4 Main Bars</h4>
+    <p><strong>1. Title Bar:</strong> Upar wali patti jahan presentation ka naam aur Quick Access Toolbar hota hai.<br>
+    <strong>2. Ribbon:</strong> Saare Tabs aur unke andar ke Groups/Tools ki patti.<br>
+    <strong>3. Slide Pane & Thumbnail Bar:</strong> Baayein taraf chhoti slides ki list aur darmiyan mein badi slide ka area.<br>
+    <strong>4. Status Bar & Notes Pane:</strong> Neeche slide number, speaker notes likhne ki jagah, Slide Show icon, aur Zoom slider.</p>
+
+    <h4>Lesson 2: File Menu & Home Tab (6 Groups)</h4>
+    <p><strong>File Menu:</strong> New Presentation, Open, Save, Print, Export (Video ya PDF banana).<br>
+    <strong>Home Tab Groups:</strong> (1) <em>Clipboard</em> (Cut, Copy, Paste), (2) <em>Slides</em> (New Slide, Layout, Reset, Section), (3) <em>Font</em> (Font style, size, Bold, Shadow, Color), (4) <em>Paragraph</em> (Bullets, Numbering, Alignment, Text Direction), (5) <em>Drawing</em> (Shapes, Arrange, Quick Styles), (6) <em>Editing</em> (Find, Replace, Select).</p>
+
+    <h4>Lesson 3: Insert Tab (9 Groups) & Design Tab (3 Groups)</h4>
+    <p><strong>Insert Tab:</strong> (1) <em>Slides</em>, (2) <em>Tables</em>, (3) <em>Images</em> (Pictures, Screenshot, Photo Album), (4) <em>Illustrations</em> (Shapes, Icons, SmartArt, Charts), (5) <em>Links</em> (Hyperlink, Action), (6) <em>Comments</em>, (7) <em>Text</em> (Text Box, Header & Footer, WordArt), (8) <em>Symbols</em>, (9) <em>Media</em> (Video, Audio, Screen Recording).<br>
+    <strong>Design Tab:</strong> (1) <em>Themes</em> (Slide designs), (2) <em>Variants</em> (Colors & Fonts), (3) <em>Customize</em> (Slide Size 16:9/4:3, Format Background).</p>
+
+    <h4>Lesson 4: Transitions & Animations Tabs</h4>
+    <p><strong>Transitions Tab (3 Groups):</strong> Ek slide se doosri slide par jaane ke effects—(1) <em>Preview</em>, (2) <em>Transition to This Slide</em> (Fade, Push, Wipe, Morph), (3) <em>Timing</em> (Sound, Duration, Apply To All).<br>
+    <strong>Animations Tab (4 Groups):</strong> Slide ke andar text ya photo ko harkat dene ke liye—(1) <em>Preview</em>, (2) <em>Animation</em> (Entrance, Emphasis, Exit), (3) <em>Advanced Animation</em> (Add Animation, Animation Pane), (4) <em>Timing</em> (On Click, With Previous, Duration).</p>
+
+    <h4>Lesson 5: Slide Show, Record, Review, aur View Tabs</h4>
+    <p><strong>Slide Show Tab (4 Groups):</strong> <em>Start Slide Show</em> (From Beginning F5, From Current Slide), <em>Set Up</em>, <em>Monitors</em>, aur <em>Captions</em>.<br>
+    <strong>Review Tab:</strong> Spelling, Translate, Comments, aur Compare.<br>
+    <strong>View Tab:</strong> <em>Presentation Views</em> (Normal, Outline, Slide Sorter, Reading View), <em>Master Views</em> (Slide Master), <em>Show</em> (Ruler, Guides), aur <em>Zoom</em>.</p>
+  `,
+
+  Word: `
+    <h3>Microsoft Word Lessons (Complete Bars & Tabs Guide)</h3>
+
+    <h4>Lesson 1: Word Window ke 4 Main Bars</h4>
+    <p><strong>1. Title Bar:</strong> Upar document ka naam aur Quick Access Toolbar (Save, Undo, Redo).<br>
+    <strong>2. Ribbon:</strong> Saare Tabs aur unke andar ke Groups/Commands ki patti.<br>
+    <strong>3. Ruler Bar:</strong> Page ke upar aur baayein taraf margin aur indent set karne ke liye scale.<br>
+    <strong>4. Status Bar:</strong> Neeche Page Number, Total Word Count, Language, Read/Print Layout buttons, aur Zoom slider.</p>
+
+    <h4>Lesson 2: File Menu & Home Tab (5 Groups)</h4>
+    <p><strong>File Menu:</strong> New Document, Open, Save/Save As, Print, Export (PDF/XPS), Info (Protect Document).<br>
+    <strong>Home Tab Groups:</strong> (1) <em>Clipboard</em> (Cut, Copy, Paste, Format Painter), (2) <em>Font</em> (Font Family, Size, Bold, Italic, Underline, Highlight, Text Color), (3) <em>Paragraph</em> (Bullets, Numbering, Line Spacing, Alignment, Borders, Shading), (4) <em>Styles</em> (Heading 1, Heading 2, Normal, Title), (5) <em>Editing</em> (Find, Replace, Select).</p>
+
+    <h4>Lesson 3: Insert Tab (10 Groups) & Design Tab (2 Groups)</h4>
+    <p><strong>Insert Tab:</strong> (1) <em>Pages</em> (Cover Page, Blank Page, Page Break), (2) <em>Tables</em>, (3) <em>Illustrations</em> (Pictures, Shapes, Icons, SmartArt, Charts), (4) <em>Media</em> (Online Video), (5) <em>Links</em> (Link, Bookmark, Cross-reference), (6) <em>Comments</em>, (7) <em>Header & Footer</em> (Header, Footer, Page Number), (8) <em>Text</em> (Text Box, WordArt, Drop Cap), (9) <em>Symbols</em> (Equation, Symbol).<br>
+    <strong>Design Tab:</strong> (1) <em>Document Formatting</em> (Themes, Colors, Fonts, Paragraph Spacing), (2) <em>Page Background</em> (Watermark, Page Color, Page Borders).</p>
+
+    <h4>Lesson 4: Layout Tab (3 Groups) & References Tab (6 Groups)</h4>
+    <p><strong>Layout Tab:</strong> (1) <em>Page Setup</em> (Margins, Orientation, Size A4/Letter, Columns, Breaks), (2) <em>Paragraph</em> (Indent Left/Right, Spacing Before/After), (3) <em>Arrange</em> (Position, Wrap Text, Align, Rotate).<br>
+    <strong>References Tab:</strong> (1) <em>Table of Contents</em> (Index banana), (2) <em>Footnotes</em> (Insert Footnote/Endnote), (3) <em>Research</em>, (4) <em>Citations & Bibliography</em>, (5) <em>Captions</em>, (6) <em>Index</em>.</p>
+
+Aap ki website mein jo naya openOffice function paste kiya gaya tha, us mein MS Office wale page par switch karne wali line missing thi, aur saath hi pichle message ke aakhir mein aane wale backticks (```) ki wajah se JavaScript ruk gayi thi—is liye Home page ke cards click karne par page nahi khul raha.
+Isay bilkul theek karne ke liye apne <script> ke aakhir mein (jahan aap ne pichla fullOfficeLessons code paste kiya tha) usay mita kar neeche diya gaya mukammal aur saaf code paste kar dein:
+
+Step 1: Yeh Mukammal Code Copy Karein
+
+javascript
 // MS Office Complete Lessons (Excel, PowerPoint, Word - All Bars & Tabs)
 const fullOfficeLessons = {
   Excel: `
@@ -548,18 +630,49 @@ const fullOfficeLessons = {
   `
 };
 
-// Purane openOffice function ko is naye data se jorna
+// Card aur Tab dono par click karne se MS Office page khule aur lessons dikhein
 window.openOffice = function(subject) {
+  const msofficeNav = document.querySelector('.sidebar .nav-btn[data-page="msoffice"]');
+  if (msofficeNav && !msofficeNav.classList.contains('active')) {
+    msofficeNav.click();
+  }
+
   const panel = document.getElementById('lessonPanel');
   if (panel && fullOfficeLessons[subject]) {
-    panel.innerHTML = fullOfficeLessons[subject];
-  }
-  document.querySelectorAll('#officeTabs .tab-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.office === subject);
-  });
+Use code with caution.
+panel.innerHTML = fullOfficeLessons[subject];
+}
+document.querySelectorAll('#officeTabs .tab-btn').forEach(btn => {
+btn.classList.toggle('active', btn.dataset.office === subject);
+});
+window.scrollTo({ top: 0, behavior: 'smooth' });
 };
+// MS Office ke andar Excel, PowerPoint, Word tabs par click listener lagana
+document.querySelectorAll('#officeTabs .tab-btn').forEach(btn => {
+btn.onclick = function() {
+window.openOffice(this.dataset.office);
+};
+});
+// Page load hone par Excel ka data pehle se ready rakhna (bina page badle)
+window.addEventListener('DOMContentLoaded', () => {
+const panel = document.getElementById('lessonPanel');
+if (panel) {
+panel.innerHTML = fullOfficeLessons['Excel'];
+}
+});
 
+---
 
+### Step 2: Kaise Paste Karein (Ghalti Se Bachne Ke Liye)
+1. Apni `index.html` file mein **Line 467 se le kar `</script>` se pehle tak** jo code aap ne abhi paste kiya tha, usay poora mita dein (taake koi extra ```` ya purana code baqi na rahe).
+2. Uski jagah yeh upar wala code **Line 467** par paste kar dein.
+3. **Commit changes** par click kar ke save karein aur page ko **hard refresh (`Ctrl + Shift + R`)** karein.
+
+Ab jab aap Home page par **Microsoft Excel**, **Microsoft PowerPoint**, ya **Microsoft Word** ke card par click karenge, to foran MS Office ka page khulega aur uske andar **saare Bars aur Tabs ki mukammal tafseel** nazar aayegi!
+
+<FollowUp>
+Code paste karne ke baad ek baar **Microsoft Excel, PowerPoint, aur Word** ke cards par click kar ke check karein—agar abhi bhi koi card click na ho to **lines 465 se aakhir tak ka screenshot** bhej dein!
+</FollowUp>
   </script>
 </body>
 </html>
