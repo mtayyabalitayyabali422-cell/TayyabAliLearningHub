@@ -333,7 +333,32 @@
     document.getElementById('sendFileInput').addEventListener('change',e=>{document.getElementById('fileName').textContent=e.target.files[0]?e.target.files[0].name:''});
     function sendFile(e){e.preventDefault();const input=document.getElementById('sendFileInput');if(!input.files.length)return;currentOtp=String(Math.floor(100000+Math.random()*900000));alert('File sent successfully!\nReceiver OTP: '+currentOtp);e.target.reset();document.getElementById('fileName').textContent=''}
     function receiveFile(){const otp=document.getElementById('receiveOtp').value;if(!currentOtp){document.getElementById('receiveResult').textContent='No file is waiting. Ask the sender for a file first.'}else if(otp===currentOtp){document.getElementById('receiveResult').textContent='File received successfully.';currentOtp=''}else document.getElementById('receiveResult').textContent='Incorrect OTP.'}
-    document.getElementById('loginBtn').onclick=()=>document.getElementById('loginModal').classList.add('open');document.getElementById('laterBtn').onclick=()=>{closeLogin();showPage('home')};function closeLogin(){document.getElementById('loginModal').classList.remove('open')}function login(){const phone=document.getElementById('loginPhone').value,email=document.getElementById('loginEmail').value,password=document.getElementById('loginPassword').value;if(!phone&&!email){alert('Please enter phone or email.');return}if(!password){alert('Please enter password.');return}closeLogin();document.getElementById('loginBtn').textContent='Logged In'}
+  document.getElementById('loginSubmit').onclick = function() {
+  const name = document.getElementById('loginName').value.trim();
+  const contact = document.getElementById('loginContact').value.trim();
+  const pass = document.getElementById('loginPass').value.trim();
+
+  if (!name || !contact || !pass) {
+    alert('براہ کرم اپنا نام، ای میل یا فون نمبر، اور پاس ورڈ لکھیں۔');
+    return;
+  }
+
+  document.getElementById('loginModal').style.display = 'none';
+  const topBtn = document.getElementById('laterBtn');
+  if (topBtn) topBtn.textContent = 'Hi, ' + name;
+  alert('خوش آمدید ' + name + '! آپ کامیابی سے لاگ ان ہو گئے ہیں۔');
+};
+
+document.getElementById('guestBtn').onclick = function() {
+  document.getElementById('loginModal').style.display = 'none';
+};
+
+const topLaterBtn = document.getElementById('laterBtn');
+if (topLaterBtn) {
+  topLaterBtn.onclick = function() {
+    document.getElementById('loginModal').style.display = 'flex';
+  };
+}
   </script>
 </body>
 </html>
