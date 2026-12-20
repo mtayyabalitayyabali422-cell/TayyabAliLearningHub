@@ -637,7 +637,13 @@ window.renderOffice = function(subject) {
 };
 
 // صفحہ کھلتے ہی سب سے پہلے MS Word کا کورس خود بخود دکھانا
-renderOffice('Word');    
+renderOffice('Word');
+document.querySelectorAll('.o-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const subject = this.id.replace('btn-', '');
+    renderOffice(subject);
+  });
+});
   </script>
 </body>
 </html>
