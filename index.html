@@ -333,103 +333,86 @@
     document.getElementById('sendFileInput').addEventListener('change',e=>{document.getElementById('fileName').textContent=e.target.files[0]?e.target.files[0].name:''});
     function sendFile(e){e.preventDefault();const input=document.getElementById('sendFileInput');if(!input.files.length)return;currentOtp=String(Math.floor(100000+Math.random()*900000));alert('File sent successfully!\nReceiver OTP: '+currentOtp);e.target.reset();document.getElementById('fileName').textContent=''}
     function receiveFile(){const otp=document.getElementById('receiveOtp').value;if(!currentOtp){document.getElementById('receiveResult').textContent='No file is waiting. Ask the sender for a file first.'}else if(otp===currentOtp){document.getElementById('receiveResult').textContent='File received successfully.';currentOtp=''}else document.getElementById('receiveResult').textContent='Incorrect OTP.'}
-  document.getElementById('loginSubmit').onclick = function() {
-  const name = document.getElementById('loginName').value.trim();
-  const contact = document.getElementById('loginContact').value.trim();
-  const pass = document.getElementById('loginPass').value.trim();
-
-  if (!name || !contact || !pass) {
-    alert('براہ کرم اپنا نام، ای میل یا فون نمبر، اور پاس ورڈ لکھیں۔');
-    return;
-  }
-
-  document.getElementById('loginModal').style.display = 'none';
-  const topBtn = document.getElementById('laterBtn');
-  if (topBtn) topBtn.textContent = 'Hi, ' + name;
-  alert('خوش آمدید ' + name + '! آپ کامیابی سے لاگ ان ہو گئے ہیں۔');
-};
-
-document.getElementById('guestBtn').onclick = function() {
-  document.getElementById('loginModal').style.display = 'none';
-};
-// 0. Page khulte hi check karein ke user pehle se login to nahi hai
-window.addEventListener('DOMContentLoaded', () => {
-  const savedUser = localStorage.getItem('loggedInUser');
-  const loginModal = document.getElementById('loginModal');
-  const topLoginBtn = Array.from(document.querySelectorAll('button, a')).find(
-    el => el.textContent.trim().toLowerCase() === 'login' && !el.closest('#loginModal')
-  );
-
-  if (savedUser) {
-    if (loginModal) loginModal.style.display = 'none';
-    if (topLoginBtn) topLoginBtn.textContent = 'Hi, ' + savedUser;
-  }
-});
-
-// 1. Popup ke andar wale green Login button ka submit action + localStorage mein save karna
-const modalLoginBtn = document.querySelector('#loginModal button:not(#guestBtn)');
-if (modalLoginBtn) {
-  modalLoginBtn.onclick = function(e) {
-    e.preventDefault();
-    const name = document.getElementById('loginName').value.trim();
-    const contact = document.getElementById('loginContact').value.trim();
-    const pass = document.getElementById('loginPass').value.trim();
-
-    // 1. نام کی سخت جانچ (پورا نام یعنی کم از کم 2 الفاظ ہوں اور ایک ہی حرف بار بار نہ ہو)
-      const validName = /^[a-zA-Z]{2,}(\s+[a-zA-Z]{2,})+$/.test(name);
-      const repeatedChars = /(.)\1{2,}/.test(name); // جیسے aaa یا bbb کو روکنے کے لیے
-      if (!validName || repeatedChars) {
-        alert("❌ براہ کرم اپنا مکمل اور اصلی نام لکھیں (مثلاً: Tayyab Ali)۔ فرضی یا ادھورا نام قبول نہیں ہوگا!");
-        return;
-      }
-
-      // 2. درست ای میل یا 11 ہندسوں کا فون نمبر چیک کریں
-      const validEmail = /^[a-zA-Z0-9._%+-]+@(gmail|yahoo|outlook|hotmail)\.com$/i.test(contact);
-      const validPhone = /^03[0-4]\d{8}$/.test(contact); // صرف اصلی پاکستانی نیٹ ورک کوڈز (0300 سے 0349 تک)
-      if (!validEmail && !validPhone) {
-        alert("❌ غلط ای میل یا فون نمبر! درست ای میل (مثلاً ali@gmail.com) یا اصلی موبائل نمبر (مثلاً 03001234567) لکھیں۔");
-        return;
-      }
-
-      // 3. پاس ورڈ کی سخت جانچ (کم از کم 6 حروف، جن میں حروف اور نمبر دونوں شامل ہوں، اور 123456 نہ ہو)
-      const hasLetter = /[a-zA-Z]/.test(pass);
-      const hasNumber = /\d/.test(pass);
-      const weakPasswords = ["123456", "12345678", "password", "qwerty", "111111", "000000", "abc123"];
-      
-      if (pass.length < 6 || !hasLetter || !hasNumber || weakPasswords.includes(pass.toLowerCase())) {
-        alert("❌ کمزور یا غلط پاس ورڈ! پاس ورڈ کم از کم 6 حروف کا رکھیں جس میں انگریزی حروف اور نمبر دونوں شامل ہوں (مثلاً: ali786)۔");
-        return;
-      }
-
-    // Naam ko browser mein hamesha ke liye save kar dein
-    localStorage.setItem('loggedInUser', name);
-
-    document.getElementById('loginModal').style.display = 'none';
+  // 1. صفحہ کھلتے ہی چیک کریں کہ اسٹوڈنٹ پہلے سے لاگ اِن تو نہیں ہے
+document.addEventListener("DOMContentLoaded", function() {
+    const savedUser = localStorage.getItem('loggedInUser');
+    const loginModal = document.getElementById('loginModal');
     const topLoginBtn = Array.from(document.querySelectorAll('button, a')).find(
-      el => el.textContent.trim().toLowerCase() === 'login' && !el.closest('#loginModal')
+        el => el.textContent.trim().toLowerCase() === 'login' && !el.closest('#loginModal')
     );
-    if (topLoginBtn) topLoginBtn.textContent = 'Hi, ' + name;
-    alert('آپ کامیابی سے لاگ ان ہو گئے ہیں! خوش آمدید ' + name);
-  };
-}
 
-// 2. Upar header wale Login button par popup kholna
-Array.from(document.querySelectorAll('button, a')).forEach(btn => {
-  if (btn.textContent.trim().toLowerCase() === 'login' && !btn.closest('#loginModal')) {
-    btn.onclick = function() {
-      document.getElementById('loginModal').style.display = 'flex';
-    };
-  }
+    if (savedUser) {
+        if (loginModal) loginModal.style.display = 'none';
+        if (topLoginBtn) topLoginBtn.textContent = 'Hi, ' + savedUser;
+    }
+
+    // 2. لاگ اِن بٹن پر کلک کرنے کا عمل
+    const modalLoginBtn = document.getElementById('loginSubmit') || document.querySelector('#loginModal button:not(#guestBtn)');
+    if (modalLoginBtn) {
+        modalLoginBtn.onclick = function(e) {
+            e.preventDefault();
+            const name = document.getElementById('loginName').value.trim();
+            const contact = document.getElementById('loginContact').value.trim();
+            const pass = document.getElementById('loginPass').value.trim();
+
+            // نام کی سخت جانچ (مکمل نام یعنی کم از کم 2 الفاظ ہوں، فرضی حروف نہ ہوں)
+            const validName = /^[a-zA-Z]{2,}(\s+[a-zA-Z]{2,})+$/.test(name);
+            const repeatedChars = /(.)\1{2,}/.test(name);
+            if (!validName || repeatedChars) {
+                alert("❌ براہ کرم اپنا مکمل اور اصلی نام لکھیں (مثلاً: Tayyab Ali)۔ فرضی یا ادھورا نام قبول نہیں ہوگا!");
+                return;
+            }
+
+            // درست ای میل یا 11 ہندسوں کا فون نمبر چیک کریں
+            const validEmail = /^[a-zA-Z0-9._%+-]+@(gmail|yahoo|outlook|hotmail)\.com$/i.test(contact);
+            const validPhone = /^03[0-4]\d{8}$/.test(contact);
+            if (!validEmail && !validPhone) {
+                alert("❌ غلط ای میل یا فون نمبر! درست ای میل (مثلاً ali@gmail.com) یا اصلی موبائل نمبر (مثلاً 03001234567) لکھیں۔");
+                return;
+            }
+
+            // پاس ورڈ کی سخت جانچ (حروف اور نمبر دونوں شامل ہوں)
+            const hasLetter = /[a-zA-Z]/.test(pass);
+            const hasNumber = /\d/.test(pass);
+            const weakPasswords = ["123456", "12345678", "password", "qwerty", "111111", "000000", "abc123"];
+            if (pass.length < 6 || !hasLetter || !hasNumber || weakPasswords.includes(pass.toLowerCase())) {
+                alert("❌ کمزور یا غلط پاس ورڈ! پاس ورڈ کم از کم 6 حروف کا رکھیں جس میں انگریزی حروف اور نمبر دونوں شامل ہوں (مثلاً: ali786)۔");
+                return;
+            }
+
+            // سب کچھ درست ہونے پر نام کو ہمیشہ کے لیے براؤزر میں محفوظ کر لیں
+            localStorage.setItem('loggedInUser', name);
+
+            if (loginModal) loginModal.style.display = 'none';
+            if (topLoginBtn) topLoginBtn.textContent = 'Hi, ' + name;
+            alert("✅ خوش آمدید " + name + "! آپ کا اکاؤنٹ اس ڈیوائس پر محفوظ ہو گیا ہے، اب دوبارہ لاگ اِن نہیں کرنا پڑے گا۔");
+        };
+    }
+
+    // 3. گیسٹ (Guest) اور Later بٹن کا عمل
+    const guestBtn = document.getElementById('guestBtn');
+    if (guestBtn) {
+        guestBtn.onclick = function() {
+            if (loginModal) loginModal.style.display = 'none';
+        };
+    }
+    const topLaterBtn = document.getElementById('laterBtn');
+    if (topLaterBtn) {
+        topLaterBtn.onclick = function() {
+            if (loginModal) loginModal.style.display = 'none';
+        };
+    }
+
+    // 4. اوپر ہیڈر والے Login بٹن پر کلک کرنے سے باکس کھولنا
+    if (topLoginBtn) {
+        topLoginBtn.onclick = function() {
+            if (!localStorage.getItem('loggedInUser') && loginModal) {
+                loginModal.style.display = 'flex';
+            }
+        };
+    }
 });
 
-// 3. Upar wale Later button par popup band karna
-const topLaterBtn = document.getElementById('laterBtn');
-if (topLaterBtn) {
-  topLaterBtn.onclick = function() {
-    document.getElementById('loginModal').style.display = 'none';
-  };
-}
-    // 4. Har page ke neeche Previous aur Next buttons lagana
 (function() {
   const navBtns = Array.from(document.querySelectorAll('.sidebar .nav-btn'));
   const mainEl = document.querySelector('main');
