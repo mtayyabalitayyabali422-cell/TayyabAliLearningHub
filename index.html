@@ -375,10 +375,25 @@ if (modalLoginBtn) {
     const contact = document.getElementById('loginContact').value.trim();
     const pass = document.getElementById('loginPass').value.trim();
 
-    if (!name || !contact || !pass) {
-      alert('براہ کرم اپنا نام، ای میل یا فون نمبر، اور پاس ورڈ لکھیں۔');
-      return;
-    }
+    // 1. نام چیک کریں (کم از کم 3 حروف ہوں)
+      if (!/^[a-zA-Z\s]{3,}$/.test(name)) {
+        alert("براہ کرم اپنا درست پورا نام لکھیں (کم از کم 3 انگریزی حروف)!");
+        return;
+      }
+
+      // 2. درست ای میل یا 11 ہندسوں کا فون نمبر چیک کریں
+      const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
+      const validPhone = /^(03\d{9}|\+923\d{9})$/.test(contact);
+      if (!validEmail && !validPhone) {
+        alert("غلط ای میل یا فون نمبر! درست ای میل یا 11 ہندسوں کا موبائل نمبر (مثلاً 03001234567) لکھیں۔");
+        return;
+      }
+
+      // 3. پاس ورڈ چیک کریں (کم از کم 6 ہندسے ہوں)
+      if (pass.length < 6) {
+        alert("پاس ورڈ کم از کم 6 حروف یا ہندسوں کا ہونا چاہیے!");
+        return;
+      }
 
     // Naam ko browser mein hamesha ke liye save kar dein
     localStorage.setItem('loggedInUser', name);
