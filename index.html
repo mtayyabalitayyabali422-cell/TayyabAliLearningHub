@@ -375,23 +375,29 @@ if (modalLoginBtn) {
     const contact = document.getElementById('loginContact').value.trim();
     const pass = document.getElementById('loginPass').value.trim();
 
-    // 1. نام چیک کریں (کم از کم 3 حروف ہوں)
-      if (!/^[a-zA-Z\s]{3,}$/.test(name)) {
-        alert("براہ کرم اپنا درست پورا نام لکھیں (کم از کم 3 انگریزی حروف)!");
+    // 1. نام کی سخت جانچ (پورا نام یعنی کم از کم 2 الفاظ ہوں اور ایک ہی حرف بار بار نہ ہو)
+      const validName = /^[a-zA-Z]{2,}(\s+[a-zA-Z]{2,})+$/.test(name);
+      const repeatedChars = /(.)\1{2,}/.test(name); // جیسے aaa یا bbb کو روکنے کے لیے
+      if (!validName || repeatedChars) {
+        alert("❌ براہ کرم اپنا مکمل اور اصلی نام لکھیں (مثلاً: Tayyab Ali)۔ فرضی یا ادھورا نام قبول نہیں ہوگا!");
         return;
       }
 
       // 2. درست ای میل یا 11 ہندسوں کا فون نمبر چیک کریں
-      const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
-      const validPhone = /^(03\d{9}|\+923\d{9})$/.test(contact);
+      const validEmail = /^[a-zA-Z0-9._%+-]+@(gmail|yahoo|outlook|hotmail)\.com$/i.test(contact);
+      const validPhone = /^03[0-4]\d{8}$/.test(contact); // صرف اصلی پاکستانی نیٹ ورک کوڈز (0300 سے 0349 تک)
       if (!validEmail && !validPhone) {
-        alert("غلط ای میل یا فون نمبر! درست ای میل یا 11 ہندسوں کا موبائل نمبر (مثلاً 03001234567) لکھیں۔");
+        alert("❌ غلط ای میل یا فون نمبر! درست ای میل (مثلاً ali@gmail.com) یا اصلی موبائل نمبر (مثلاً 03001234567) لکھیں۔");
         return;
       }
 
-      // 3. پاس ورڈ چیک کریں (کم از کم 6 ہندسے ہوں)
-      if (pass.length < 6) {
-        alert("پاس ورڈ کم از کم 6 حروف یا ہندسوں کا ہونا چاہیے!");
+      // 3. پاس ورڈ کی سخت جانچ (کم از کم 6 حروف، جن میں حروف اور نمبر دونوں شامل ہوں، اور 123456 نہ ہو)
+      const hasLetter = /[a-zA-Z]/.test(pass);
+      const hasNumber = /\d/.test(pass);
+      const weakPasswords = ["123456", "12345678", "password", "qwerty", "111111", "000000", "abc123"];
+      
+      if (pass.length < 6 || !hasLetter || !hasNumber || weakPasswords.includes(pass.toLowerCase())) {
+        alert("❌ کمزور یا غلط پاس ورڈ! پاس ورڈ کم از کم 6 حروف کا رکھیں جس میں انگریزی حروف اور نمبر دونوں شامل ہوں (مثلاً: ali786)۔");
         return;
       }
 
