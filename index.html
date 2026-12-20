@@ -224,11 +224,97 @@
       </section>
 
       <section class="page" id="msoffice">
-        <div class="section-head"><div><p class="eyebrow">COURSE LESSONS</p><h2>MS Office Learning</h2></div></div>
-        <div class="tabbar" id="officeTabs">
-          <button class="tab-btn active" data-office="Excel">Excel</button><button class="tab-btn" data-office="PowerPoint">PowerPoint</button><button class="tab-btn" data-office="Word">Word</button>
-        </div>
-        <div class="lesson-panel" id="lessonPanel"></div>
+     <style>
+  .office-tabs-container { display: flex; gap: 14px; flex-wrap: wrap; margin: 18px 0 24px 0; }
+  .office-tab-btn { flex: 1; min-width: 155px; display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 12px; border: 2px solid #243b55; background: #13263a; color: #fff; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+  .office-tab-btn:hover { transform: translateY(-2px); }
+  .o-badge { width: 38px; height: 38px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 900; color: #fff; flex-shrink: 0; }
+  .b-word .o-badge { background: #185abd; }
+  .b-word.active, .b-word:hover { border-color: #3b82f6; background: #153459; }
+  .b-excel .o-badge { background: #107c41; }
+  .b-excel.active, .b-excel:hover { border-color: #10b981; background: #103b34; }
+  .b-ppt .o-badge { background: #c43e1c; }
+  .b-ppt.active, .b-ppt:hover { border-color: #f97316; background: #3d2226; }
+  .office-box { display: none; }
+  .office-box.active { display: block; }
+  .c-card { background: #13263a; border-left: 4px solid #00e5a8; padding: 16px 18px; border-radius: 10px; margin-bottom: 16px; line-height: 1.7; }
+  .c-card h4 { color: #00e5a8; margin: 0 0 10px 0; font-size: 18px; }
+  .c-card p, .c-card li { color: #e2e8f0; font-size: 15px; margin: 6px 0; }
+  .g-tag { display: inline-block; background: #1e3a5f; color: #7dd3fc; padding: 1px 7px; border-radius: 5px; font-size: 13px; margin: 2px; font-weight: bold; }
+</style>
+
+<div class="section-head">
+  <div>
+    <p class="eyebrow">COURSE LESSONS (100% COMPLETE SYLLABUS)</p>
+    <h2>MS Office Complete Learning</h2>
+  </div>
+</div>
+
+<div class="office-tabs-container">
+  <button type="button" id="tabBtn-Word" class="office-tab-btn b-word active" onclick="switchOfficeTab('Word')">
+    <span class="o-badge">W</span>
+    <div style="text-align:left;"><div>MS Word</div><small style="color:#94a3b8;font-weight:normal;">All Bars & 9 Tabs</small></div>
+  </button>
+  <button type="button" id="tabBtn-Excel" class="office-tab-btn b-excel" onclick="switchOfficeTab('Excel')">
+    <span class="o-badge">X</span>
+    <div style="text-align:left;"><div>MS Excel</div><small style="color:#94a3b8;font-weight:normal;">All Bars & 9 Tabs</small></div>
+  </button>
+  <button type="button" id="tabBtn-PowerPoint" class="office-tab-btn b-ppt" onclick="switchOfficeTab('PowerPoint')">
+    <span class="o-badge">P</span>
+    <div style="text-align:left;"><div>MS PowerPoint</div><small style="color:#94a3b8;font-weight:normal;">All Bars & 9 Tabs</small></div>
+  </button>
+</div>
+
+<!-- 1. MS WORD -->
+<div id="panel-Word" class="office-box active">
+  <div class="c-card" style="border-left-color:#3b82f6;">
+    <h4>1. MS Word All Interface Bars (ورڈ کی تمام بنیادی بارز)</h4>
+    <ul>
+      <li><strong>Title Bar:</strong> سب سے اوپر والی پٹی جہاں فائل کا نام (Document1) اور Minimize, Maximize, Close بٹن ہوتے ہیں۔</li>
+      <li><strong>Quick Access Toolbar (QAT):</strong> بائیں طرف اوپر Save, Undo, Redo کے شارٹ کٹ بٹن ہوتے ہیں۔</li>
+      <li><strong>Ribbon:</strong> ٹیبز کے نیچے چوڑی پٹی جس میں تمام کمانڈز اور گروپس ہوتے ہیں۔</li>
+      <li><strong>Ruler Bar (Horizontal & Vertical):</strong> صفحے کے مارجن (Margins) اور انڈینٹ (Indent) سیٹ کرنے کا پیمانہ۔</li>
+      <li><strong>Scroll Bars:</strong> صفحے کو اوپر نیچے اور دائیں بائیں حرکت دینے کے لیے۔</li>
+      <li><strong>Status Bar:</strong> بالکل نیچے جو کل صفحات (Pages)، الفاظ کی تعداد (Word Count)، زبان اور دائیں طرف View/Zoom Slider دکھاتی ہے۔</li>
+    </ul>
+  </div>
+  <div class="c-card" style="border-left-color:#3b82f6;">
+    <h4>2. All 9 Tabs & Groups in MS Word (ورڈ کے تمام 9 ٹیبز اور گروپس)</h4>
+    <p><strong>1. File Tab:</strong> New, Open, Save, Save As, Print, Share, Export (PDF بنانا), Close اور Options۔</p>
+    <p><strong>2. Home Tab:</strong> <span class="g-tag">Clipboard</span> (Cut, Copy, Paste, Format Painter) <span class="g-tag">Font</span> (Bold, Italic, Underline, Size/Color) <span class="g-tag">Paragraph</span> (Bullets, Numbering, Alignment, Line Spacing) <span class="g-tag">Styles</span> (Headings) <span class="g-tag">Editing</span> (Find, Replace, Select)۔</p>
+    <p><strong>3. Insert Tab:</strong> <span class="g-tag">Pages</span> (Cover Page, Blank Page, Page Break) <span class="g-tag">Tables</span> <span class="g-tag">Illustrations</span> (Pictures, Shapes, Icons, SmartArt, Chart) <span class="g-tag">Links</span> (Hyperlink, Bookmark) <span class="g-tag">Header & Footer</span> (Page Number) <span class="g-tag">Text</span> (Text Box, WordArt, Drop Cap) <span class="g-tag">Symbols</span> (Equation, Symbol)۔</p>
+    <p><strong>4. Design Tab:</strong> <span class="g-tag">Document Formatting</span> (Themes, Colors, Fonts) <span class="g-tag">Page Background</span> (Watermark, Page Color, Page Borders)۔</p>
+    <p><strong>5. Layout Tab:</strong> <span class="g-tag">Page Setup</span> (Margins, Orientation: Portrait/Landscape, Size: A4/Legal, Columns) <span class="g-tag">Paragraph</span> (Indent, Spacing) <span class="g-tag">Arrange</span> (Position, Wrap Text, Align, Group)۔</p>
+    <p><strong>6. References Tab:</strong> <span class="g-tag">Table of Contents</span> (فہرست) <span class="g-tag">Footnotes</span> <span class="g-tag">Citations & Bibliography</span> <span class="g-tag">Captions</span> <span class="g-tag">Index</span>۔</p>
+    <p><strong>7. Mailings Tab:</strong> <span class="g-tag">Create</span> (Envelopes, Labels) <span class="g-tag">Start Mail Merge</span> (ایک خط کو سینکڑوں لوگوں کے نام سے تیار کرنا) <span class="g-tag">Write & Insert Fields</span> <span class="g-tag">Finish</span>۔</p>
+    <p><strong>8. Review Tab:</strong> <span class="g-tag">Proofing</span> (Spelling & Grammar, Thesaurus, Word Count) <span class="g-tag">Language</span> (Translate) <span class="g-tag">Comments</span> <span class="g-tag">Tracking</span> (Track Changes) <span class="g-tag">Protect</span> (Restrict Editing / Password)۔</p>
+    <p><strong>9. View Tab:</strong> <span class="g-tag">Views</span> (Read Mode, Print Layout, Web Layout) <span class="g-tag">Show</span> (Ruler, Gridlines, Navigation Pane) <span class="g-tag">Zoom</span> <span class="g-tag">Window</span> (Split, Switch Windows) <span class="g-tag">Macros</span>۔</p>
+  </div>
+</div>
+
+<!-- 2. MS EXCEL -->
+<div id="panel-Excel" class="office-box">
+  <div class="c-card" style="border-left-color:#10b981;">
+    <h4>1. MS Excel All Interface Bars (ایکسل کی تمام بارز)</h4>
+    <ul>
+      <li><strong>Title Bar & Quick Access Toolbar:</strong> سب سے اوپر ورک بک کا نام (Book1) اور Save/Undo بٹن۔</li>
+      <li><strong>Ribbon:</strong> تمام ٹیبز اور کمانڈ گروپس پر مشتمل مین پٹی۔</li>
+      <li><strong>Name Box (Address Bar):</strong> ربن کے نیچے بائیں طرف جہاں سیل کا ایڈریس (مثلاً A1, C5) نظر آتا ہے۔</li>
+      <li><strong>Formula Bar (fx):</strong> نیم بکس کے ساتھ لمبی پٹی جہاں سیل کے اندر لکھا گیا فارمولا نظر آتا اور ایڈٹ ہوتا ہے۔</li>
+      <li><strong>Column Headers (A, B, C...) & Row Headers (1, 2, 3...):</strong> کالمز (16,384) اور قطاروں (1,048,576) کے نام۔</li>
+      <li><strong>Sheet Tab Bar:</strong> نیچے بائیں طرف جہاں Sheet1, Sheet2 اور نئی شیٹ (+) شامل کرنے کا بٹن ہوتا ہے۔</li>
+      <li><strong>Status Bar:</strong> بالکل نیچے جو منتخب کردہ نمبرز کا Sum, Average, Count اور دائیں طرف Zoom و Page Views دکھاتی ہے۔</li>
+    </ul>
+  </div>
+  <div class="c-card" style="border-left-color:#10b981;">
+    <h4>2. All 9 Tabs & Groups in MS Excel (ایکسل کے تمام 9 ٹیبز اور گروپس)</h4>
+    <p><strong>1. File Tab:</strong> New, Open, Save, Save As, Print, Export, Account اور Excel Options۔</p>
+    <p><strong>2. Home Tab:</strong> <span class="g-tag">Clipboard</span> <span class="g-tag">Font</span> (Borders, Fill Color) <span class="g-tag">Alignment</span> (Wrap Text, Merge & Center) <span class="g-tag">Number</span> (Currency, Percentage, Date) <span class="g-tag">Styles</span> (Conditional Formatting, Format as Table, Cell Styles) <span class="g-tag">Cells</span> (Insert, Delete, Format) <span class="g-tag">Editing</span> (AutoSum, Fill, Clear, Sort & Filter, Find)۔</p>
+    <p><strong>3. Insert Tab:</strong> <span class="g-tag">Tables</span> (PivotTable, Table) <span class="g-tag">Illustrations</span> <span class="g-tag">Charts</span> (Column, Line, Pie, Bar) <span class="g-tag">Sparklines</span> <span class="g-tag">Filters</span> (Slicer, Timeline) <span class="g-tag">Links</span> <span class="g-tag">Text</span> (Header & Footer) <span class="g-tag">Symbols</span>۔</p>
+    <p><strong>4. Page Layout Tab:</strong> <span class="g-tag">Themes</span> <span class="g-tag">Page Setup</span> (Margins, Orientation, Size, Print Area, Breaks, Print Titles) <span class="g-tag">Scale to Fit</span> (Width, Height, Scale) <span class="g-tag">Sheet Options</span> (Gridlines & Headings View/Print) <span class="g-tag">Arrange</span>۔</p>
+    <p><strong>5. Formulas Tab:</strong> <span class="g-tag">Function Library</span> (AutoSum, Logical: IF/AND/OR, Text, Date & Time, Lookup: VLOOKUP/XLOOKUP, Math & Trig) <span class="g-tag">Defined Names</span> (Name Manager) <span class="g-tag">Formula Auditing</span> (Trace Precedents, Show Formulas, Error Checking) <span class="g-tag">Calculation</span>۔</p>
+    <p><strong>6. Data Tab:</strong> <span class="g-tag">Get & Transform Data</span> <span class="g-tag">Queries & Connections</span> <span class="g-tag">Sort & Filter</span> (A-Z, Z-A, Advanced Filter) <span class="g-tag">Data Tools</span> (Text to Columns, Flash Fill, Remove Duplicates, Data Validation, Consolidate, What-If Analysis) <span class="g-tag">Outline</span> (Group, Ungroup, Subtotal)۔</p>
+    <p><strong>7. Review Tab:</strong> <span class="g-tag">Proofing</span> (Spelling) <span class="g-tag">Accessibility</span> <span class="g-tag">Insights</span> <span class="g-tag">Language</span> <span class="g-tag">Comments / Notes</span> <span class="g-tag">Protect</span> (Protect Sheet, Protect Workbook)۔</p>
       </section>
 
       <section class="page" id="calculator">
