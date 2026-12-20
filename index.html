@@ -599,7 +599,45 @@ document.addEventListener("DOMContentLoaded", function() {
 navBtns.forEach(btn => btn.addEventListener('click', () => setTimeout(refreshButtons, 50)));
   refreshButtons();
 })();
-    
+window.renderOffice = function(subject) {
+  const data = officeData[subject];
+  const view = document.getElementById('officeSyllabusView');
+  if (!data || !view) return;
+
+  // تمام بٹنوں سے active کلاس ہٹا کر منتخب بٹن پر لگانا
+  document.querySelectorAll('.o-btn').forEach(btn => btn.classList.remove('active'));
+  const activeBtn = document.getElementById('btn-' + subject);
+  if (activeBtn) activeBtn.classList.add('active');
+
+  // کورس کا مکمل مواد تیار کرنا
+  let html = `
+    <div style="background:#0f172a; border:1px solid ${data.color || '#334155'}; border-radius:16px; padding:24px; margin-top:20px; color:#f8fafc;">
+      <h3 style="margin:0 0 18px 0; font-size:22px; color:#34d399;">${data.title}</h3>
+      
+      <h4 style="color:#38bdf8; margin:16px 0 10px 0; font-size:17px;">📌 Interface & Important Bars</h4>
+      <ul style="line-height:1.8; padding-left:20px; color:#e2e8f0;">
+        ${(data.bars || []).map(item => `<li style="margin-bottom:8px;">${item}</li>`).join('')}
+      </ul>
+
+      <h4 style="color:#fbbf24; margin:20px 0 10px 0; font-size:17px;">📑 Complete Ribbon Tabs</h4>
+      <ul style="line-height:1.8; padding-left:20px; color:#e2e8f0;">
+        ${(data.tabs || []).map(item => `<li style="margin-bottom:8px;">${item}</li>`).join('')}
+      </ul>
+
+      ${data.extras ? `
+        <h4 style="color:#a78bfa; margin:20px 0 10px 0; font-size:17px;">⚡ ${data.extraTitle || 'Shortcut Keys & Formulas'}</h4>
+        <ul style="line-height:1.8; padding-left:20px; color:#e2e8f0;">
+          ${data.extras.map(item => `<li style="margin-bottom:8px;">${item}</li>`).join('')}
+        </ul>
+      ` : ''}
+    </div>
+  `;
+
+  view.innerHTML = html;
+};
+
+// صفحہ کھلتے ہی سب سے پہلے MS Word کا کورس خود بخود دکھانا
+renderOffice('Word');    
   </script>
 </body>
 </html>
