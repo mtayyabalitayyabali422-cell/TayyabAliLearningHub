@@ -20,10 +20,13 @@
     .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.calc-screen{width:100%;height:54px;border:1px solid var(--line);border-radius:9px;background:#09172a;color:#fff;text-align:right;font-size:22px;padding:0 12px}.calc-buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.calc-buttons button{height:46px;border:0;border-radius:8px;background:#1a3150;color:#fff;font-weight:800}.calc-buttons button.operator{background:#186b58}.calc-buttons button.equal{background:var(--green);color:#06261a}.formula-box{display:grid;gap:10px}.formula-box input{width:100%;height:44px;border:1px solid var(--line);border-radius:8px;background:#09172a;color:#fff;padding:0 12px}.formula-result{margin-top:12px;color:var(--green);font-size:18px;font-weight:900}
     .search-row{display:flex;gap:10px;margin-bottom:18px}.search-row input{flex:1;height:46px;border:1px solid var(--line);border-radius:9px;background:#09172a;color:#fff;padding:0 14px}.story-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.story-card{border:1px solid #29425f;border-radius:10px;padding:16px}.story-card h3{margin:0 0 8px}.story-card p{color:#b7c5d7;line-height:1.6;margin:0}
     .test-start{display:flex;flex-wrap:wrap;gap:12px}.test-start button{min-width:150px}.question{font-size:20px;line-height:1.5}.options{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}.option{border:1px solid var(--line);border-radius:9px;padding:14px;background:#0a1a30;color:#fff;text-align:left}.option.correct{background:#16784f;border-color:#26db91}.option.wrong{background:#882e3c;border-color:#ff6b7d}.feedback{height:24px;margin-top:12px;font-weight:900}.feedback.good{color:#41e19f}.feedback.bad{color:#ff7b89}.test-result{font-size:26px;font-weight:900;text-align:center;padding:30px}.test-result.good{color:#41e19f}.test-result.poor{color:#ff7b89}
+    .study-toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}.study-toolbar select{min-width:180px}.study-type{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}.study-card{border:1px solid #29425f;border-radius:10px;padding:16px;margin:10px 0}.study-card strong{color:var(--green)}
     .transfer-options{display:flex;gap:12px}.transfer-panel form{max-width:520px;margin-top:18px}.field{width:100%;border:1px solid var(--line);border-radius:9px;background:#09172a;color:#fff;padding:12px;margin:8px 0}.otp-box{display:flex;gap:10px}.otp-box input{flex:1}.file-name{color:var(--muted);margin:10px 0}.received-box{display:none}
     .modal{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:50;display:none;place-items:center;padding:20px}.modal.open{display:grid}.modal-card{width:min(420px,100%);border:1px solid var(--line);border-radius:16px;background:#10203a;padding:24px}.modal-card h2{margin-top:0}.modal-card input{width:100%;height:46px;margin:7px 0;border:1px solid var(--line);border-radius:9px;background:#09172a;color:#fff;padding:0 12px}.modal-card .btn{width:100%;margin-top:10px}.later{text-align:center;margin-top:12px;color:var(--muted);cursor:pointer}
+    .typing-panel{border:1px solid var(--line);background:linear-gradient(145deg,#101f38,#0b1a30);border-radius:16px;padding:24px}.typing-toolbar{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin-bottom:16px}.typing-toolbar label{display:grid;gap:6px;color:var(--muted);font-size:13px;font-weight:800}.typing-toolbar select,.typing-toolbar input{height:42px;border:1px solid var(--line);border-radius:9px;background:#09172a;color:#fff;padding:0 10px}.typing-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}.typing-stat{border:1px solid #29425f;border-radius:10px;padding12px;text-align:center}.typing-stat strong{display:block;font-size22px;color:var(--green)}.typing-text{min-height:150px;border:1px solid #29425f;border-radius12px;background:#081729;padding18px;color:#91a2b7;font-size18px;line-height2;letter-spacing:.4px;user-select:none}.typing-text .done{color:#41e19f}.typing-text .wrong{color:#ff7b89;background:rgba(255,123,137,.12)}.typing-text .current{color:#fff;border-bottom:2px solid var(--green)}.typing-input{width:100%;min-height92px;margin-top12px;resize:none;border:1px solid var(--line);border-radius10px;background:#09172a;color:#fff;padding14px;font-size17px;line-height1.6}.keyboard{display:grid;gap6px;margin-top16px}.keyboard-row{display:flex;justify-content:center;gap6px}.key{min-width:42px;height38px;border:1px solid #315071;border-radius7px;background:#12294a;color:#dceaff;display:grid;place-items:center;font-weight800;box-shadow:0 3px 0 #071426}.key.active{background:var(--green);color:#06261a;transform:translateY(2px);box-shadow:none}.key.wide{min-width:70px}.key.space{min-width:260px}
     footer{border-top:1px solid rgba(255,255,255,.08);text-align:center;color:var(--muted);padding:24px}.footer-link{color:var(--green);font-weight:900}.contact{font-size:18px;color:#fff;margin:8px 0}
     @media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{position:sticky;top:72px;z-index:10;display:flex;overflow:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px}.nav-btn{min-width:max-content;margin:0 3px}.hero-card{grid-template-columns:1fr;text-align:center}.profile-wrap{order:-1}.profile-pic{width:150px;height:150px}.office-grid,.story-grid{grid-template-columns:1fr}.calc-grid{grid-template-columns:1fr}.hero-card h1{font-size:38px}}@media(max-width:560px){main{padding:18px 14px}.topbar{padding:0 14px}.brand{font-size:14px}.top-actions .btn-outline{display:none}.hero-card{padding:22px 16px}.options{grid-template-columns:1fr}.transfer-options{flex-direction:column}.section-head{align-items:flex-start}}
+    @media(max-width:700px){.typing-meta{grid-template-columns:repeat(2,1fr)}.typing-toolbar{align-items:stretch}.typing-toolbar label{width:100%}.typing-toolbar select,.typing-toolbar input{width:100%}.keyboard{overflow-x:auto}.keyboard-row{min-width:680px}.key{min-width:36px}.key.space{min-width:220px}}
   </style>
 </head>
 <body>
@@ -38,13 +41,14 @@
       <button class="nav-btn" data-page="calculator">🧮 Calculation</button>
       <button class="nav-btn" data-page="reading">📖 Reading</button>
       <button class="nav-btn" data-page="test">📝 Test</button>
+      <button class="nav-btn" data-page="typing">⌨️ Typing Test</button>
       <button class="nav-btn" data-page="transfer">📤 Send & Received</button>
     </nav>
     <main>
       <section class="page active" id="home">
         <div class="hero-card">
           <div><p class="eyebrow">WELCOME TO YOUR LEARNING SPACE</p><h1>Learn Skills.<br><span>Build Your Future.</span></h1><p>Microsoft Office, useful calculations, reading practice aur self-tests ek hi professional platform par seekhein.</p><button class="btn btn-primary" onclick="showPage('msoffice')">Start Learning</button></div>
-          <div class="profile-wrap"><img class="profile-pic" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220'%3E%3Crect width='220' height='220' rx='110' fill='%23163450'/%3E%3Ccircle cx='110' cy='82' r='43' fill='%232f6f86'/%3E%3Cpath d='M45 190c8-47 36-70 65-70s57 23 65 70' fill='%232f6f86'/%3E%3C/svg%3E" alt="Tayyab Ali"><div class="profile-name">Tayyab <span>Ali</span></div></div>
+          <div class="profile-wrap"><img class="profile-pic" src="file:///E:/photo/Pictures/image_74e013d0%20(1).png" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 220 220\'%3E%3Crect width=\'220\' height=\'220\' rx=\'110\' fill=\'%23163450\'/%3E%3Ccircle cx=\'110\' cy=\'82\' r=\'43\' fill=\'%232f6f86\'/%3E%3Cpath d=\'M45 190c8-47 36-70 65-70s57 23 65 70\' fill=\'%232f6f86\'/%3E%3C/svg%3E'" alt="Tayyab Ali"><div class="profile-name">Tayyab <span>Ali</span></div></div>
         </div>
         <div class="section-head"><div><p class="eyebrow">CHOOSE A COURSE</p><h2>Microsoft Office</h2></div></div>
         <div class="office-grid">
@@ -72,12 +76,66 @@
 
       <section class="page" id="reading">
         <div class="section-head"><div><p class="eyebrow">READ & LEARN</p><h2>Reading Stories</h2></div></div>
-        <div class="story-panel"><div class="search-row"><input id="storySearch" placeholder="Search a topic: hard work, science, education..."><button class="btn btn-primary" onclick="searchStories()">Search</button></div><div class="story-grid" id="storyGrid"></div></div>
+        <div class="story-panel"><div class="search-row"><input id="storySearch" placeholder="Search: science, history, education, law, technology..." enterkeyhint="search"><button class="btn btn-primary" onclick="searchStories()">Search</button></div><div class="story-grid" id="storyGrid"></div></div>
       </section>
 
       <section class="page" id="test">
         <div class="section-head"><div><p class="eyebrow">CHECK YOUR KNOWLEDGE</p><h2>MS Office Test</h2></div></div>
-        <div class="test-panel"><div class="test-start" id="testStart"><button class="btn btn-primary" onclick="startTest('Excel')">Excel Test</button><button class="btn btn-outline" onclick="startTest('Word')">Word Test</button><button class="btn btn-outline" onclick="startTest('PowerPoint')">PowerPoint Test</button><button class="btn btn-outline" onclick="startTest('Mix')">Mixed Test</button></div><div id="testArea"></div></div>
+        <div class="test-panel">
+          <div class="study-toolbar">
+            <select class="field" id="testApp" style="margin:0">
+              <option value="Excel">Excel</option>
+              <option value="Word">Microsoft Word</option>
+              <option value="PowerPoint">PowerPoint</option>
+              <option value="Mix">Mixed MS Office</option>
+            </select>
+          </div>
+          <div class="study-type" id="testStart">
+            <button class="btn btn-primary" onclick="startTest(document.getElementById('testApp').value,'MCQ')">MCQs</button>
+            <button class="btn btn-outline" onclick="startTest(document.getElementById('testApp').value,'Short')">Short Questions</button>
+            <button class="btn btn-outline" onclick="startTest(document.getElementById('testApp').value,'Long')">Long Questions</button>
+          </div>
+          <div id="testArea"></div>
+        </div>
+      </section>
+
+      <section class="page" id="typing">
+        <div class="section-head"><div><p class="eyebrow">KEYBOARD MASTER</p><h2>Typing Test</h2></div></div>
+        <div class="typing-panel">
+          <div class="typing-toolbar">
+            <label>Practice Level
+              <select id="typingLevel" onchange="loadTypingText()">
+                <option value="beginner">Beginner - Home Keys</option>
+                <option value="letters">Letters Practice</option>
+                <option value="numbers">Numbers & Symbols</option>
+                <option value="sentences">Sentences</option>
+              </select>
+            </label>
+            <label>Time
+              <select id="typingTime">
+                <option value="60">1 Minute</option>
+                <option value="120">2 Minutes</option>
+                <option value="300">5 Minutes</option>
+                <option value="600">10 Minutes</option>
+                <option value="custom">Custom</option>
+              </select>
+            </label>
+            <label id="customTimeLabel" style="display:none">Custom Seconds
+              <input id="customTypingTime" type="number" min="10" max="3600" value="30">
+            </label>
+            <button class="btn btn-primary" id="typingStart" onclick="startTyping()">Start</button>
+            <button class="btn btn-outline" id="typingStop" onclick="stopTyping()">Stop</button>
+          </div>
+          <div class="typing-meta">
+            <div class="typing-stat">Time<strong id="typingTimer">00:00</strong></div>
+            <div class="typing-stat">Speed<strong id="typingWpm">0 WPM</strong></div>
+            <div class="typing-stat">Accuracy<strong id="typingAccuracy">100%</strong></div>
+            <div class="typing-stat">Errors<strong id="typingErrors">0</strong></div>
+          </div>
+          <div class="typing-text" id="typingText"></div>
+          <textarea class="typing-input" id="typingInput" placeholder="Start typing here..." disabled autocomplete="off" spellcheck="false"></textarea>
+          <div class="keyboard" id="typingKeyboard"></div>
+        </div>
       </section>
 
       <section class="page" id="transfer">
@@ -116,21 +174,42 @@
         ["Cells and Ranges","A cell is the intersection of a row and column, such as A1. A range is a group of cells, such as A1:C10."],
         ["Basic Formulas","Every formula starts with =. Examples: =A1+A2, =SUM(A1:A10), =AVERAGE(B1:B10)"],
         ["Formatting","Use number format, font, fill color and borders from the Home tab to make data clear."],
-        ["Charts","Select data and use Insert > Recommended Charts to turn numbers into visual charts."]
+        ["Charts","Select data and use Insert > Recommended Charts to turn numbers into visual charts."],
+        ["Worksheet and Workbook","A workbook is an Excel file containing worksheets. Use + or Insert > Worksheet to add sheets and rename tabs for organization."],
+        ["Functions","Functions perform calculations. Learn SUM, AVERAGE, COUNT, IF, VLOOKUP, HLOOKUP, INDEX, MATCH, MIN and MAX."],
+        ["Sorting and Filtering","Sort arranges data alphabetically or numerically. Filters display rows that meet selected conditions."],
+        ["Pivot Tables","Insert > PivotTable summarizes and reorganizes large datasets into reports and comparisons."],
+        ["Data Validation","Data > Data Validation restricts entered values using lists, whole numbers, dates or custom rules."],
+        ["Tables and Formatting","Use Ctrl+T to create an Excel Table. Tables support filters, banded rows and structured references."],
+        ["Print and Page Setup","Set print area, orientation, margins and scaling from Page Layout or File > Print."]
       ],
       PowerPoint:[
         ["PowerPoint Introduction","PowerPoint is used to create slideshows for presentations and classes."],
         ["Slides and Layout","Use Home > New Slide and choose a layout such as Title and Content or Comparison."],
         ["Themes and Design","Themes control colors, fonts and backgrounds across every slide."],
         ["Animations","Animation applies motion to text or objects. Use Transitions for effects between slides."],
-        ["Presenter View","Presenter View shows notes and upcoming slides while the audience sees only the presentation."]
+        ["Presenter View","Presenter View shows notes and upcoming slides while the audience sees only the presentation."],
+        ["Slide Master","View > Slide Master controls placeholders and consistent design across slide layouts."],
+        ["Images and Icons","Insert > Pictures or Icons adds visuals. Use Crop and Picture Format tools to adjust them."],
+        ["Shapes and SmartArt","Use Insert > Shapes for diagrams, arrows and callouts. SmartArt creates structured visual lists."],
+        ["Tables and Charts","Insert tables and charts to present information clearly and link data where needed."],
+        ["Transitions","Add a transition to a slide from the Transitions tab. Keep transitions simple and consistent."],
+        ["Record and Export","Record narration or timings, rehearse timings, and export the presentation as PDF or video."],
+        ["Slide Show and Printing","Use F5 to start from the beginning or Shift+F5 from the current slide. Print handouts from File > Print."]
       ],
       Word:[
         ["Word Introduction","Microsoft Word is used to create professional letters, reports and documents."],
         ["Text Formatting","Use Home tab for font style, size, bold, italic, underline and text color."],
         ["Paragraph Tools","Align text left, right or center. Use bullets and numbering for organized lists."],
         ["Tables","Use Insert > Table to add rows and columns, then format them from the Table Design tab."],
-        ["Page Setup","Use Layout tab to change margins, page size, orientation and line spacing."]
+        ["Page Setup","Use Layout tab to change margins, page size, orientation and line spacing."],
+        ["Styles","Use Home > Styles for consistent headings and paragraphs. Applying styles enables a navigation pane and table of contents."],
+        ["Headers and Footers","Insert headers, footers and page numbers for professional documents."],
+        ["Images and Objects","Insert pictures, shapes, icons and links. Use Wrap Text to control placement with surrounding text."],
+        ["Find and Replace","Use Ctrl+F to find text and Ctrl+H to find and replace text or formatting."],
+        ["Page and Section Breaks","Use Layout > Breaks to begin a new page or section without affecting earlier content."],
+        ["Track Changes and Comments","Review tab tools record edits and allow comments during collaboration."],
+        ["Table of Contents","Use References > Table of Contents after applying heading styles."]
       ]
     };
     function showPage(id){
@@ -165,14 +244,25 @@
       });
     });
     renderLessons('Excel');
-    const calcKeys=['7','8','9','/','4','5','6','*','1','2','3','-','0','.','=','+','C'];const calcButtons=document.getElementById('calcButtons');calcKeys.forEach(k=>{const b=document.createElement('button');b.textContent=k;b.className=(k==='='?'equal':'+-*/'.includes(k)?'operator':'');b.onclick=()=>calcPress(k);calcButtons.appendChild(b)});
+    const calcKeys=['7','8','9','/','4','5','6','*','1','2','3','-','0','.','=','+','C','(',')','%','^','B'];
+    const calcButtons=document.getElementById('calcButtons');
+    calcButtons.replaceChildren();
+    calcKeys.forEach(k=>{
+      const b=document.createElement('button');
+      b.textContent=k==='B'?'⌫':k==='^'?'xʸ':k;
+      b.className=(k==='='?'equal':'+-*/%^'.includes(k)?'operator':'');
+      b.onclick=()=>calcPress(k);
+      calcButtons.appendChild(b);
+    });
     function calcPress(k){
       const s=document.getElementById('calcScreen');
       if(k==='C'){s.value='0';return}
+      if(k==='B'){s.value=s.value.length>1?s.value.slice(0,-1):'0';return}
       if(k==='='){
         try{
-          if(!/^[0-9+\-*/().\s]+$/.test(s.value))throw new Error('Invalid expression');
-          s.value=String(Function('"use strict";return ('+s.value+')')());
+          if(!/^[0-9+\-*/().%\^ \t]+$/.test(s.value))throw new Error('Invalid expression');
+          let expression=s.value.replace(/\^/g,'**').replace(/%/g,'/100');
+          s.value=String(Function('"use strict";return ('+expression+')')());
         }catch(e){s.value='Error'}
         return;
       }
@@ -180,25 +270,287 @@
     }
     function calculateFormula(){const a=parseFloat(document.getElementById('formulaA').value),b=parseFloat(document.getElementById('formulaB').value),op=document.getElementById('formulaOp').value,out=document.getElementById('formulaResult');if(Number.isNaN(a)||Number.isNaN(b)){out.textContent='Please enter both numbers.';return}let r=op==='add'?a+b:op==='subtract'?a-b:op==='multiply'?a*b:op==='divide'?(b===0?'Cannot divide by zero':a/b):b===0?'Cannot calculate':(a/b*100);out.textContent='Result: '+r}
     const stories=[
-      ['The Importance of Hard Work','Hard work builds skill and confidence. A student who practices daily improves step by step. Success is rarely instant; discipline and patience make it possible.'],
-      ['A Message from Science','Science helps us understand nature through questions and experiments. Observation, evidence and curiosity lead to new discoveries.'],
-      ['Value of Education','Education gives knowledge, better choices and confidence. It helps students solve problems and contribute positively to society.'],
-      ['The Power of Reading','Reading improves vocabulary, thinking and concentration. Even ten minutes of reading every day can build strong learning habits.'],
-      ['Teamwork','Good teamwork means listening, sharing ideas and helping others. A strong team combines different skills to reach one goal.'],
-      ['Technology and Learning','Technology makes learning faster and more accessible. Used responsibly, it provides lessons, practice, communication and creativity tools.']
+      ['The Importance of Hard Work','Hard work builds skill and confidence. Daily practice helps students improve step by step.'],
+      ['A Message from Science','Science explains nature through observation, evidence and experiments. Curiosity leads to new discoveries.'],
+      ['Value of Education','Education provides knowledge, better choices and confidence. It helps students solve problems and serve society.'],
+      ['The Power of Reading','Reading improves vocabulary, thinking and concentration. Daily reading builds strong learning habits.'],
+      ['Teamwork','Good teamwork means listening, sharing ideas and helping others to reach one goal.'],
+      ['Technology and Learning','Technology makes learning faster and more accessible when used responsibly.'],
+      ['History','History studies past people, events and societies to understand how the world changed.'],
+      ['Law and Rights','Law provides rules for fairness and order. Citizens should learn their rights and responsibilities.'],
+      ['Islamic History','Islamic history includes the study of early civilizations, scholars, cities, science and culture.'],
+      ['Pakistani History','Pakistan studies political movements, migration, independence, constitution and national development.'],
+      ['Computer Science','Computer science covers algorithms, programming, networks, databases and information systems.'],
+      ['Health and Hygiene','Clean water, nutrition, exercise, sleep and vaccinations support physical health.'],
+      ['Environment','Environmental studies explain climate, pollution, conservation and sustainable use of resources.'],
+      ['Business Studies','Business studies cover trade, finance, accounting, marketing and entrepreneurship.'],
+      ['Geography','Geography examines land, climate, population, resources and human interaction with the environment.']
     ];
-    function renderStories(list){document.getElementById('storyGrid').innerHTML=list.map(s=>'<article class="story-card"><h3>'+s[0]+'</h3><p>'+s[1]+'</p></article>').join('')||'<p>No matching story found.</p>'}
-    function searchStories(){const q=document.getElementById('storySearch').value.toLowerCase().trim();renderStories(q?stories.filter(s=>(s[0]+s[1]).toLowerCase().includes(q)):stories)}renderStories(stories);
-    const testBank={
-      Excel:[['Which symbol starts an Excel formula?','%','=','+','@',1],['Which function adds numbers?','SUM','COUNT','ROUND','TODAY',0],['What is A1 in Excel?','A worksheet','A cell','A chart','A formula',1]],
-      Word:[['Which tab changes font style?','Insert','Home','Review','View',1],['Which feature creates a bulleted list?','Table','Header','Bullets','Bookmark',2],['Which tab changes margins?','Layout','Home','Insert','Data',0]],
-      PowerPoint:[['A presentation is made of?','Cells','Slides','Tables','Sheets',1],['Which view shows the presentation?','Slide Show','Mail View','Grid View','Formulas',0],['Which feature adds motion to objects?','Animation','Margin','Header','Filter',0]]
+    function renderStories(list){
+      document.getElementById('storyGrid').innerHTML=list.length?list.map(s=>'<article class="story-card"><h3>'+escapeHtml(s[0])+'</h3><p>'+escapeHtml(s[1])+'</p></article>').join(''):'<p>No matching local story found. Try a study topic.</p>';
+    }
+    function escapeHtml(value){const div=document.createElement('div');div.textContent=value;return div.innerHTML}
+    async function searchStories(){
+      const input=document.getElementById('storySearch');
+      const q=input.value.trim();
+      if(!q){renderStories(stories);return}
+      const grid=document.getElementById('storyGrid');
+      grid.innerHTML='<p>Searching text resources...</p>';
+      const local=stories.filter(s=>(s[0]+s[1]).toLowerCase().includes(q.toLowerCase()));
+      try{
+        const response=await fetch('https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(q)+'&format=json&origin=*');
+        if(!response.ok)throw new Error('Search unavailable');
+        const data=await response.json();
+        const results=(data.query&&data.query.search)||[];
+        if(results.length){
+          grid.innerHTML=results.slice(0,8).map(item=>{
+            const text=(item.snippet||'').replace(/<[^>]+>/g,'');
+            return '<article class="story-card"><h3>'+escapeHtml(item.title)+'</h3><p>'+escapeHtml(text)+'</p><a class="footer-link" href="https://en.wikipedia.org/wiki/'+encodeURIComponent(item.title.replace(/ /g,'_'))+'" target="_blank" rel="noopener">Read full history →</a></article>';
+          }).join('');
+          return;
+        }
+      }catch(e){
+        if(local.length){renderStories(local);return}
+      }
+      if(local.length)renderStories(local);
+      else grid.innerHTML='<p>No matching useful text resource was found. Try a different subject such as science, history, law or education.</p>';
+    }
+    document.getElementById('storySearch').addEventListener('keydown',event=>{
+      if(event.key==='Enter')searchStories();
+    });
+    renderStories(stories);
+    const mcqTopics={
+      Excel:[
+        ['SUM','adds selected numeric values','Averages values','Counts text','Creates a chart'],
+        ['AVERAGE','calculates the mean','Adds values','Finds blank cells','Changes a font'],
+        ['COUNT','counts numeric cells','Adds cells','Changes margins','Creates slides'],
+        ['IF','tests a condition','Sends email','Adds borders','Starts Word'],
+        ['VLOOKUP','looks up values in a table','Creates animation','Changes page size','Merges text'],
+        ['PivotTable','summarizes large data','Formats one word','Creates a footer','Prints a slide'],
+        ['Data Validation','controls allowed input','Inserts a clip','Changes paragraph spacing','Deletes a workbook'],
+        ['Conditional Formatting','formats cells by rules','Creates a section','Starts a slideshow','Writes an index'],
+        ['SUMIF','adds values meeting a condition','Deletes worksheets','Adds a footnote','Creates a theme'],
+        ['XLOOKUP','searches and returns data','Creates a header','Plays animation','Adds bullets'],
+        ['Freeze Panes','keeps rows or columns visible','Deletes formulas','Closes Word','Adds a transition'],
+        ['Chart','visualizes worksheet data','Creates a paragraph','Changes email','Starts a filter'],
+        ['Sort','arranges data in a chosen order','Adds narration','Changes text font','Creates a slide'],
+        ['Filter','shows rows meeting criteria','Creates a column break','Changes slide size','Prints comments'],
+        ['Cell','is the intersection of row and column','is a full presentation','is a Word heading','is a file extension'],
+        ['Formula','starts with an equals sign','starts with @ only','is always text','starts with # only'],
+        ['Range','is a group of selected cells','is a page margin','is a slide layout','is a paragraph style'],
+        ['Worksheet','is a single sheet in a workbook','is a presentation slide','is a Word section','is a printer'],
+        ['Workbook','is an Excel file','is a Word table','is a PDF slide','is a chart only'],
+        ['Function','is a built-in calculation','is a printer','is a design theme','is a page break']
+      ],
+      Word:[
+        ['Styles','apply consistent formatting','calculate formulas','create charts','play slides'],
+        ['Heading','organizes document structure','adds a chart formula','starts Excel','locks a slide'],
+        ['Table','arranges text in rows and columns','sorts worksheet formulas','adds slide animation','creates a spreadsheet'],
+        ['Header','appears at top of pages','appears only in Excel cells','starts a slideshow','filters data'],
+        ['Footer','appears at bottom of pages','sorts a table','adds a transition','calculates SUM'],
+        ['Page Break','starts a new page','starts a formula','starts an animation','starts a filter'],
+        ['Section Break','allows different page settings','adds a chart','adds a slide','adds a cell'],
+        ['Track Changes','records document edits','creates a pivot table','adds slide timing','formats Excel cells'],
+        ['Comments','add review notes','play a presentation','validate Excel data','make a formula'],
+        ['Table of Contents','lists document headings','lists Excel sheets','lists slides','lists printers'],
+        ['Find','locates text','creates a formula','adds animation','changes a chart'],
+        ['Replace','finds and replaces text','copies formulas','starts slides','adds borders'],
+        ['Bullets','create an unordered list','create a chart','sort data','animate objects'],
+        ['Numbering','creates an ordered list','creates a workbook','adds a footer','filters records'],
+        ['Margins','set page edge space','set slide timing','set formulas','set cell names'],
+        ['Orientation','sets portrait or landscape','sets chart size','sets animation','sets formula'],
+        ['Mail Merge','combines documents with data','creates a pivot chart','starts a slideshow','validates a cell'],
+        ['Spelling and Grammar','checks writing','checks Excel formulas','checks animations','checks printer ink'],
+        ['Wrap Text','controls text around an image','filters a table','creates a slide','adds a formula'],
+        ['References','adds citations and bibliography','adds a chart','adds a transition','creates a sheet']
+      ],
+      PowerPoint:[
+        ['Slide','is one page in a presentation','is an Excel worksheet','is a Word margin','is a database record'],
+        ['Slide Master','controls consistent layouts','controls formulas','controls document footnotes','controls printer network'],
+        ['Theme','controls overall design','controls spreadsheet formulas','controls word bullets','controls network speed'],
+        ['Transition','is an effect between slides','is a Word page break','is an Excel formula','is a footnote'],
+        ['Animation','moves or reveals slide objects','sums Excel values','changes Word margins','filters database rows'],
+        ['Presenter View','shows notes and upcoming slides','shows Excel formulas','shows Word changes','shows printer settings'],
+        ['Notes','stores presenter information','stores workbook formulas','stores margins','stores slide hardware'],
+        ['SmartArt','shows structured visual information','creates Excel validation','creates a Word watermark','creates a database'],
+        ['Rehearse Timings','records slide timing','creates an Excel formula','adds a Word style','changes a margin'],
+        ['Shape','creates visual objects','creates Excel formulas','creates Word bibliography','creates printer settings'],
+        ['Crop','removes image edges','removes formulas','removes text styles','removes network'],
+        ['Link','opens or connects content','adds a formula sign','creates a margin','adds a section only'],
+        ['Chart','presents data visually','sends email','creates a footer','adds a page break'],
+        ['Table','organizes slide content in rows','creates formulas','plays a video','sets margins'],
+        ['Layout','defines slide placeholders','defines worksheet cells','defines mail merge','defines printer'],
+        ['F5','starts slide show','opens Word','opens Excel','prints a sheet'],
+        ['Shift+F5','starts from current slide','starts Excel','starts Word','starts browser'],
+        ['Export','creates another presentation format','deletes slides','adds formulas','creates margins'],
+        ['Handout','prints multiple slides per page','prints Excel formulas','prints Word comments','prints network data'],
+        ['Design Ideas','suggests slide designs','suggests Word styles','suggests formulas','suggests printers']
+      ]
     };
-    let questions=[],current=0,score=0,locked=false;
-    function startTest(type){questions=type==='Mix'?[...testBank.Excel,...testBank.Word,...testBank.PowerPoint].sort(()=>Math.random()-.5):[...testBank[type]];current=0;score=0;locked=false;document.getElementById('testStart').style.display='none';showQuestion()}
+    function makeMcqs(app){
+      const topics=mcqTopics[app];
+      const result=[];
+      for(let i=0;i<100;i++){
+        const topic=topics[i%topics.length];
+        const stem=i%5===0?'Which concept '+topic[1]+'?':i%5===1?'What is '+topic[0]+' used for?':i%5===2?'Choose the correct description of '+topic[0]+'.':i%5===3?topic[0]+' is most closely associated with:':'In '+app+', what does '+topic[0]+' do?';
+        const options=[topic[1],topic[2],topic[3],topic[4]];
+        result.push([stem,options[0],options[1],options[2],options[3],0]);
+      }
+      return result;
+    }
+    const testBank={
+      Excel:makeMcqs('Excel'),
+      Word:makeMcqs('Word'),
+      PowerPoint:makeMcqs('PowerPoint'),
+      short:{
+        Excel:['What is a cell?','Name three Excel functions.','What is a PivotTable?','What does Data Validation do?','Explain relative and absolute references.'],
+        Word:['What is a style?','How do you insert page numbers?','What is Track Changes?','Explain a section break.','How do you create a table of contents?'],
+        PowerPoint:['What is Slide Master?','What is the difference between transition and animation?','How do you start Presenter View?','What is SmartArt?','How do you export a presentation?']
+      },
+      long:{
+        Excel:['Explain the complete process of creating a useful Excel sales report with formulas, formatting and a chart.','Describe sorting, filtering and a PivotTable using an example dataset.','Explain VLOOKUP, XLOOKUP and SUMIF with practical examples.'],
+        Word:['Write the steps for creating a professional report with styles, headings, table of contents, header and footer.','Explain collaboration using Track Changes and Comments.','Describe page setup, section breaks and print settings for a long document.'],
+        PowerPoint:['Explain how to create a professional presentation using a theme, layouts, transitions and animations.','Describe the use of Slide Master, charts, SmartArt and images in an educational presentation.','Explain rehearsal, Presenter View and exporting a presentation.']
+      }
+    };
+    let questions=[],current=0,score=0,locked=false,testFormat='MCQ';
+    function startTest(type,format){
+      testFormat=format;
+      if(format==='Short'||format==='Long'){
+        const key=format.toLowerCase();
+        const app=type==='Mix'?'Mixed MS Office':type;
+        const list=type==='Mix'?[
+          ...testBank[key].Excel.map(q=>'Excel: '+q),
+          ...testBank[key].Word.map(q=>'Word: '+q),
+          ...testBank[key].PowerPoint.map(q=>'PowerPoint: '+q)
+        ]:[...testBank[key][type]];
+        document.getElementById('testStart').style.display='none';
+        document.getElementById('testArea').innerHTML='<h3>'+app+' '+format+' Questions</h3>'+list.map((q,i)=>'<div class="study-card"><strong>Question '+(i+1)+'</strong><p>'+q+'</p></div>').join('')+'<button class="btn btn-primary" onclick="resetTest()">Back to Test Menu</button>';
+        return;
+      }
+      questions=type==='Mix'?[...testBank.Excel,...testBank.Word,...testBank.PowerPoint].sort(()=>Math.random()-.5).slice(0,300):[...testBank[type]].sort(()=>Math.random()-.5);
+      current=0;score=0;locked=false;
+      document.getElementById('testStart').style.display='none';
+      showQuestion();
+    }
     function showQuestion(){if(current>=questions.length){const percent=Math.round(score/questions.length*100);document.getElementById('testArea').innerHTML='<div class="test-result '+(percent>=80?'good':'poor')+'">'+(percent>=80?'GOOD WORK — '+percent+'%':'POOR — '+percent+'%')+'</div><button class="btn btn-primary" onclick="resetTest()">Take Again</button>';return}const q=questions[current];document.getElementById('testArea').innerHTML='<p>Question '+(current+1)+' of '+questions.length+'</p><div class="question">'+q[0]+'</div><div class="options">'+q.slice(1,5).map((o,i)=>'<button class="option" onclick="answerQuestion('+i+')">'+o+'</button>').join('')+'</div><div class="feedback" id="feedback"></div>';locked=false}
     function answerQuestion(index){if(locked)return;locked=true;const q=questions[current],options=document.querySelectorAll('.option'),feedback=document.getElementById('feedback');options.forEach((b,i)=>b.disabled=true);if(index===q[5]){options[index].classList.add('correct');feedback.textContent='Well Done!';feedback.className='feedback good';score++}else{options[index].classList.add('wrong');options[q[5]].classList.add('correct');feedback.textContent='Incorrect';feedback.className='feedback bad'}setTimeout(()=>{current++;showQuestion()},1100)}
     function resetTest(){document.getElementById('testStart').style.display='flex';document.getElementById('testArea').innerHTML=''}
+    const typingTexts={
+      beginner:'asdf jkl; asdf jkl; fdsa ;lkj asdf jkl; a s d f j k l ; dad sad lad ask flask glad',
+      letters:'The quick brown fox jumps over the lazy dog. Practice every letter carefully and keep a steady rhythm.',
+      numbers:'1234567890 0987654321 25% 50% 100% () [] {} + - * / = ^ & # @',
+      sentences:'Learning typing improves speed and accuracy. Practice daily with correct finger position and relaxed shoulders. Knowledge grows through patience and consistent effort.'
+    };
+    let typingTarget='',typingInterval=null,typingStarted=false,typingSeconds=0,typingDuration=60;
+
+    function loadTypingText(){
+      typingTarget=typingTexts[document.getElementById('typingLevel').value];
+      renderTypingText('');
+      document.getElementById('typingInput').value='';
+      resetTypingStats();
+    }
+
+    function renderTypingText(value){
+      const text=document.getElementById('typingText');
+      let html='';
+      for(let i=0;i<typingTarget.length;i++){
+        let cls=i<value.length?(value[i]===typingTarget[i]?'done':'wrong'):i===value.length?'current':'';
+        html+='<span class="'+cls+'">'+escapeHtml(typingTarget[i])+'</span>';
+      }
+      text.innerHTML=html;
+    }
+
+    function resetTypingStats(){
+      document.getElementById('typingTimer').textContent='00:00';
+      document.getElementById('typingWpm').textContent='0 WPM';
+      document.getElementById('typingAccuracy').textContent='100%';
+      document.getElementById('typingErrors').textContent='0';
+    }
+
+    function getTypingDuration(){
+      const selected=document.getElementById('typingTime').value;
+      if(selected==='custom'){
+        return Math.max(10,Math.min(3600,parseInt(document.getElementById('customTypingTime').value)||30));
+      }
+      return parseInt(selected);
+    }
+
+    function startTyping(){
+      loadTypingText();
+      typingDuration=getTypingDuration();
+      typingSeconds=0;
+      typingStarted=true;
+      const input=document.getElementById('typingInput');
+      input.disabled=false;
+      input.focus();
+      document.getElementById('typingStart').textContent='Restart';
+      clearInterval(typingInterval);
+      typingInterval=setInterval(()=>{
+        typingSeconds++;
+        updateTypingStats(input.value);
+        if(typingSeconds>=typingDuration)stopTyping();
+      },1000);
+    }
+
+    function stopTyping(){
+      if(!typingStarted)return;
+      typingStarted=false;
+      clearInterval(typingInterval);
+      document.getElementById('typingInput').disabled=true;
+      document.getElementById('typingStart').textContent='Start';
+      updateTypingStats(document.getElementById('typingInput').value);
+    }
+
+    function updateTypingStats(value){
+      const elapsed=Math.max(1,typingSeconds);
+      let correct=0,errors=0;
+      for(let i=0;i<value.length;i++){
+        if(value[i]===typingTarget[i])correct++;else errors++;
+      }
+      const wpm=Math.round((correct/5)/(elapsed/60));
+      const accuracy=value.length?Math.round(correct/value.length*100):100;
+      document.getElementById('typingTimer').textContent=String(Math.floor(typingSeconds/60)).padStart(2,'0')+':'+String(typingSeconds%60).padStart(2,'0');
+      document.getElementById('typingWpm').textContent=wpm+' WPM';
+      document.getElementById('typingAccuracy').textContent=accuracy+'%';
+      document.getElementById('typingErrors').textContent=errors;
+      renderTypingText(value);
+      if(value.length>=typingTarget.length)stopTyping();
+    }
+
+    function buildKeyboard(){
+      const rows=[
+        ['`','1','2','3','4','5','6','7','8','9','0','-','=','Backspace'],
+        ['Tab','Q','W','E','R','T','Y','U','I','O','P','[',']','\\'],
+        ['Caps','A','S','D','F','G','H','J','K','L',';',"'",'Enter'],
+        ['Shift','Z','X','C','V','B','N','M',',','.','/','Shift'],
+        ['Ctrl','Alt','Space','Alt','Ctrl']
+      ];
+      const keyboard=document.getElementById('typingKeyboard');
+      keyboard.innerHTML=rows.map(row=>'<div class="keyboard-row">'+row.map(key=>{
+        let cls='key';
+        if(key==='Backspace'||key==='Shift'||key==='Caps'||key==='Tab'||key==='Enter'||key==='Ctrl'||key==='Alt')cls+=' wide';
+        if(key==='Space')cls+=' space';
+        return '<div class="'+cls+'" data-key="'+key.toLowerCase().replace(' ','')+'">'+key+'</div>';
+      }).join('')+'</div>').join('');
+    }
+
+    document.getElementById('typingTime').addEventListener('change',()=>{
+      document.getElementById('customTimeLabel').style.display=document.getElementById('typingTime').value==='custom'?'grid':'none';
+    });
+    document.getElementById('typingInput').addEventListener('input',event=>{
+      if(typingStarted)updateTypingStats(event.target.value);
+    });
+    document.addEventListener('keydown',event=>{
+      if(!document.getElementById('typing').classList.contains('active'))return;
+      const key=event.key===' '?'space':event.key.toLowerCase();
+      document.querySelectorAll('.key').forEach(item=>item.classList.remove('active'));
+      document.querySelectorAll('.key').forEach(item=>{
+        if(item.dataset.key===key)item.classList.add('active');
+      });
+    });
+    buildKeyboard();
+    loadTypingText();
     let currentOtp='';
     function showTransfer(type){document.getElementById('sendBox').style.display=type==='send'?'block':'none';document.getElementById('receivedBox').style.display=type==='received'?'block':'none'}
     document.getElementById('sendFileInput').addEventListener('change',e=>{document.getElementById('fileName').textContent=e.target.files[0]?e.target.files[0].name:''});
