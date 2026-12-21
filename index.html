@@ -96,7 +96,19 @@
     </main>
   </div>
   <footer><p class="contact">Contact Now: <a class="footer-link" href="tel:+923056305357">03056305357</a></p><p><a class="footer-link" href="https://www.tiktok.com/@qeemti_alfaz" target="_blank" rel="noopener">Come Here — @qeemti_alfaz</a></p><p>&copy; 2026 Tayyab Ali Learning Hub</p></footer>
-  <div class="modal" id="loginModal"><div class="modal-card"><h2>Login</h2><input id="loginName" placeholder="Full name"><input id="loginPhone" type="tel" placeholder="Phone number"><input id="loginEmail" type="email" placeholder="Email"><input id="loginPassword" type="password" placeholder="Password"><button class="btn btn-primary" onclick="login()">Login</button><div class="later" onclick="closeLogin()">Later — continue as guest</div></div></div>
+  <div class="modal" id="loginModal">
+    <div class="modal-card">
+      <h2 id="loginTitle">Login</h2>
+      <input id="loginName" placeholder="Full name">
+      <input id="loginPhone" type="tel" placeholder="Phone number">
+      <input id="loginEmail" type="email" placeholder="Email">
+      <input id="loginPassword" type="password" placeholder="Password">
+      <div id="loginMessage" style="min-height:24px;margin:8px 0;color:#ff7b89;font-size:14px"></div>
+      <button class="btn btn-primary" id="loginSubmit" onclick="login()">Login</button>
+      <button class="btn btn-outline" id="accountModeBtn" onclick="toggleAccountMode()" style="width:100%;margin-top:8px">Create New Account</button>
+      <div class="later" onclick="closeLogin()">Later — continue as guest</div>
+    </div>
+  </div>
   <script>
     const lessons={
       Excel:[
@@ -192,17 +204,88 @@
     document.getElementById('sendFileInput').addEventListener('change',e=>{document.getElementById('fileName').textContent=e.target.files[0]?e.target.files[0].name:''});
     function sendFile(e){e.preventDefault();const input=document.getElementById('sendFileInput');if(!input.files.length)return;currentOtp=String(Math.floor(100000+Math.random()*900000));alert('File sent successfully!\nReceiver OTP: '+currentOtp);e.target.reset();document.getElementById('fileName').textContent=''}
     function receiveFile(){const otp=document.getElementById('receiveOtp').value;if(!currentOtp){document.getElementById('receiveResult').textContent='No file is waiting. Ask the sender for a file first.'}else if(otp===currentOtp){document.getElementById('receiveResult').textContent='File received successfully.';currentOtp=''}else document.getElementById('receiveResult').textContent='Incorrect OTP.'}
-    document.getElementById('loginBtn').onclick=()=>document.getElementById('loginModal').classList.add('open');
+    let accountMode='login';
+    const accountsKey='tayyabLearningAccounts';
+    const sessionKey='tayyabLearningSession';
+
+    function getAccounts(){
+      try{return JSON.parse(localStorage.getItem(accountsKey)||'[]')}catch(e){return []}
+    }
+
+    function saveAccounts(accounts){
+      localStorage.setItem(accountsKey,JSON.stringify(accounts));
+    }
+
+    function setLoginMessage(message,isError=true){
+      const box=document.getElementById('loginMessage');
+      box.textContent=message;
+      box.style.color=isError?'#ff7b89':'#41e19f';
+    }
+
+    function toggleAccountMode(){
+      accountMode=accountMode==='login'?'register':'login';
+      document.getElementById('loginTitle').textContent=accountMode==='login'?'Login':'Create Account';
+      document.getElementById('loginSubmit').textContent=accountMode==='login'?'Login':'Create Account';
+      document.getElementById('accountModeBtn').textContent=accountMode==='login'?'Create New Account':'Already have an account';
+      setLoginMessage('');
+    }
+
+    function openLogin(){
+      const session=localStorage.getItem(sessionKey);
+      if(session){
+        const account=getAccounts().find(item=>item.id===session);
+        if(account){
+          document.getElementById('loginBtn').textContent='Logged In';
+          return;
+        }
+      }
+      document.getElementById('loginModal').classList.add('open');
+    }
+
+    document.getElementById('loginBtn').onclick=openLogin;
     document.getElementById('laterBtn').onclick=()=>{closeLogin();showPage('home')};
     function closeLogin(){document.getElementById('loginModal').classList.remove('open')}
     function login(){
+      const name=document.getElementById('loginName').value.trim();
       const phone=document.getElementById('loginPhone').value.trim();
       const email=document.getElementById('loginEmail').value.trim();
       const password=document.getElementById('loginPassword').value;
-      if(!phone&&!email){alert('Please enter phone or email.');return}
-      if(!password){alert('Please enter password.');return}
-      closeLogin();
+      if(!phone&&!email){setLoginMessage('Phone number or email enter karein.');return}
+      if(!password){setLoginMessage('Password enter karein.');return}
+
+      const accounts=getAccounts();
+      if(accountMode==='register'){
+        if(!name){setLoginMessage('Full name enter karein.');return}
+        const exists=accounts.find(account=>(
+          (phone&&account.phone===phone)||(email&&account.email.toLowerCase()===email.toLowerCase())
+        ));
+        if(exists){setLoginMessage('Account already exists. Please login.');return}
+        const account={
+          id:String(Date.now()),
+          name,
+          phone,
+          email,
+          password
+        };
+        accounts.push(account);
+        saveAccounts(accounts);
+        localStorage.setItem(sessionKey,account.id);
+        setLoginMessage('Account created successfully.',false);
+      }else{
+        const account=accounts.find(item=>(
+          ((phone&&item.phone===phone)||(email&&item.email.toLowerCase()===email.toLowerCase()))
+          &&item.password===password
+        ));
+        if(!account){
+          setLoginMessage('Phone, email or password match nahi hota.');
+          return;
+        }
+        localStorage.setItem(sessionKey,account.id);
+        setLoginMessage('Login successful.',false);
+      }
+
       document.getElementById('loginBtn').textContent='Logged In';
+      setTimeout(closeLogin,500);
     }
     document.querySelectorAll('button').forEach(button=>{if(!button.type)button.type='button'});
     document.getElementById('loginModal').addEventListener('click',event=>{
@@ -210,6 +293,10 @@
     });
     document.addEventListener('keydown',event=>{if(event.key==='Escape')closeLogin()});
     showTransfer('send');
+    const savedSession=localStorage.getItem(sessionKey);
+    if(savedSession&&getAccounts().some(account=>account.id===savedSession)){
+      document.getElementById('loginBtn').textContent='Logged In';
+    }
     const initialPage=window.location.hash.slice(1);
     if(initialPage&&document.getElementById(initialPage))showPage(initialPage);
   </script>
