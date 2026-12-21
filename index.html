@@ -48,7 +48,7 @@
       <section class="page active" id="home">
         <div class="hero-card">
           <div><p class="eyebrow">WELCOME TO YOUR LEARNING SPACE</p><h1>Learn Skills.<br><span>Build Your Future.</span></h1><p>Microsoft Office, useful calculations, reading practice aur self-tests ek hi professional platform par seekhein.</p><button class="btn btn-primary" onclick="showPage('msoffice')">Start Learning</button></div>
-          <div class="profile-wrap"><img class="profile-pic" src="file:///E:/photo/Pictures/image_74e013d0%20(1).png" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 220 220\'%3E%3Crect width=\'220\' height=\'220\' rx=\'110\' fill=\'%23163450\'/%3E%3Ccircle cx=\'110\' cy=\'82\' r=\'43\' fill=\'%232f6f86\'/%3E%3Cpath d=\'M45 190c8-47 36-70 65-70s57 23 65 70\' fill=\'%232f6f86\'/%3E%3C/svg%3E'" alt="Tayyab Ali"><div class="profile-name">Tayyab <span>Ali</span></div></div>
+          <div class="profile-wrap"><img class="profile-pic" src="tayyab-ali.png" onerror="this.style.display='none'" alt="Tayyab Ali"><div class="profile-name">Tayyab <span>Ali</span></div></div>
         </div>
         <div class="section-head"><div><p class="eyebrow">CHOOSE A COURSE</p><h2>Microsoft Office</h2></div></div>
         <div class="office-grid">
@@ -88,6 +88,20 @@
               <option value="Word">Microsoft Word</option>
               <option value="PowerPoint">PowerPoint</option>
               <option value="Mix">Mixed MS Office</option>
+            </select>
+            <select class="field" id="testCount" style="margin:0">
+              <option value="10">10 Questions</option>
+              <option value="25">25 Questions</option>
+              <option value="50">50 Questions</option>
+              <option value="100">100 Questions</option>
+            </select>
+            <select class="field" id="testTime" style="margin:0">
+              <option value="300">5 Minutes</option>
+              <option value="600">10 Minutes</option>
+              <option value="900">15 Minutes</option>
+              <option value="1800">30 Minutes</option>
+              <option value="3600">60 Minutes</option>
+              <option value="0">No Time Limit</option>
             </select>
           </div>
           <div class="study-type" id="testStart">
@@ -414,6 +428,37 @@
       }
     };
     let questions=[],current=0,score=0,locked=false,testFormat='MCQ';
+    let testInterval=null,testSeconds=0,testLimit=0;
+    function shuffleItems(items){
+      return [...items].sort(()=>Math.random()-0.5);
+    }
+    function getTestStudentName(){
+      const savedSession=localStorage.getItem(sessionKey);
+      const account=savedSession?getAccounts().find(item=>item.id===savedSession):null;
+      return account&&account.name?account.name:'Student';
+    }
+    function startTestTimer(){
+      clearInterval(testInterval);
+      testSeconds=0;
+      testLimit=parseInt(document.getElementById('testTime').value)||0;
+      testInterval=setInterval(()=>{
+        testSeconds++;
+        if(testLimit>0){
+          const remaining=Math.max(0,testLimit-testSeconds);
+          const mins=String(Math.floor(remaining/60)).padStart(2,'0');
+          const secs=String(remaining%60).padStart(2,'0');
+          document.getElementById('testTimer').textContent=mins+':'+secs;
+          if(remaining===0){
+            clearInterval(testInterval);
+            finishTest();
+          }
+        }else{
+          const mins=String(Math.floor(testSeconds/60)).padStart(2,'0');
+          const secs=String(testSeconds%60).padStart(2,'0');
+          document.getElementById('testTimer').textContent=mins+':'+secs;
+        }
+      },1000);
+    }
     function startTest(type,format){
       testFormat=format;
       if(format==='Short'||format==='Long'){
@@ -425,17 +470,62 @@
           ...testBank[key].PowerPoint.map(q=>'PowerPoint: '+q)
         ]:[...testBank[key][type]];
         document.getElementById('testStart').style.display='none';
-        document.getElementById('testArea').innerHTML='<h3>'+app+' '+format+' Questions</h3>'+list.map((q,i)=>'<div class="study-card"><strong>Question '+(i+1)+'</strong><p>'+q+'</p></div>').join('')+'<button class="btn btn-primary" onclick="resetTest()">Back to Test Menu</button>';
+        document.getElementById('testArea').innerHTML='<div class="study-toolbar"><strong>Time Left: <span id="testTimer">--:--</span></strong></div><h3>'+app+' '+format+' Questions</h3>'+list.map((q,i)=>'<div class="study-card"><strong>Question '+(i+1)+'</strong><p>'+q+'</p></div>').join('')+'<button class="btn btn-primary" onclick="resetTest()">Back to Test Menu</button>';
+        startTestTimer();
         return;
       }
-      questions=type==='Mix'?[...testBank.Excel,...testBank.Word,...testBank.PowerPoint].sort(()=>Math.random()-.5).slice(0,300):[...testBank[type]].sort(()=>Math.random()-.5);
+      const count=parseInt(document.getElementById('testCount').value)||10;
+      questions=type==='Mix'
+        ?shuffleItems([...testBank.Excel,...testBank.Word,...testBank.PowerPoint]).slice(0,count)
+        :shuffleItems(testBank[type]).slice(0,count);
+      questions=questions.map(q=>{
+        const correct=q[1];
+        const options=shuffleItems([q[1],q[2],q[3],q[4]]);
+        return [q[0],options[0],options[1],options[2],options[3],options.indexOf(correct)];
+      });
       current=0;score=0;locked=false;
       document.getElementById('testStart').style.display='none';
+      document.getElementById('testArea').innerHTML='<div class="study-toolbar"><strong>Time Left: <span id="testTimer">--:--</span></strong></div>';
+      startTestTimer();
       showQuestion();
     }
-    function showQuestion(){if(current>=questions.length){const percent=Math.round(score/questions.length*100);document.getElementById('testArea').innerHTML='<div class="test-result '+(percent>=80?'good':'poor')+'">'+(percent>=80?'GOOD WORK — '+percent+'%':'POOR — '+percent+'%')+'</div><button class="btn btn-primary" onclick="resetTest()">Take Again</button>';return}const q=questions[current];document.getElementById('testArea').innerHTML='<p>Question '+(current+1)+' of '+questions.length+'</p><div class="question">'+q[0]+'</div><div class="options">'+q.slice(1,5).map((o,i)=>'<button class="option" onclick="answerQuestion('+i+')">'+o+'</button>').join('')+'</div><div class="feedback" id="feedback"></div>';locked=false}
-    function answerQuestion(index){if(locked)return;locked=true;const q=questions[current],options=document.querySelectorAll('.option'),feedback=document.getElementById('feedback');options.forEach((b,i)=>b.disabled=true);if(index===q[5]){options[index].classList.add('correct');feedback.textContent='Well Done!';feedback.className='feedback good';score++}else{options[index].classList.add('wrong');options[q[5]].classList.add('correct');feedback.textContent='Incorrect';feedback.className='feedback bad'}setTimeout(()=>{current++;showQuestion()},1100)}
-    function resetTest(){document.getElementById('testStart').style.display='flex';document.getElementById('testArea').innerHTML=''}
+    function showQuestion(){
+      if(current>=questions.length){finishTest();return}
+      const q=questions[current];
+      const timer=document.getElementById('testTimer');
+      document.getElementById('testArea').innerHTML='<div class="study-toolbar"><strong>Time Left: <span id="testTimer">'+(timer?timer.textContent:'--:--')+'</span></strong></div><p>Question '+(current+1)+' of '+questions.length+'</p><div class="question">'+q[0]+'</div><div class="options">'+q.slice(1,5).map((o,i)=>'<button class="option" onclick="answerQuestion('+i+')">'+o+'</button>').join('')+'</div><div class="feedback" id="feedback"></div>';
+      locked=false;
+    }
+    function answerQuestion(index){
+      if(locked)return;
+      locked=true;
+      const q=questions[current],options=document.querySelectorAll('.option'),feedback=document.getElementById('feedback');
+      options.forEach(b=>b.disabled=true);
+      if(index===q[5]){
+        options[index].classList.add('correct');
+        feedback.textContent='Correct — '+q[1+q[5]];
+        feedback.className='feedback good';
+        score++;
+      }else{
+        options[index].classList.add('wrong');
+        options[q[5]].classList.add('correct');
+        feedback.textContent='Incorrect — Correct answer: '+q[1+q[5]];
+        feedback.className='feedback bad';
+      }
+      setTimeout(()=>{current++;showQuestion()},1600);
+    }
+    function finishTest(){
+      clearInterval(testInterval);
+      const percent=questions.length?Math.round(score/questions.length*100):0;
+      const name=getTestStudentName();
+      const passed=percent>=50;
+      document.getElementById('testArea').innerHTML='<div class="test-result '+(passed?'good':'poor')+'">'+(passed?'SHABASH '+name+' — Well Done!':'LOSER '+name+' — Keep Practicing!')+'<br><small>'+percent+'% ('+score+'/'+questions.length+')</small></div><button class="btn btn-primary" onclick="resetTest()">Take Again</button>';
+    }
+    function resetTest(){
+      clearInterval(testInterval);
+      document.getElementById('testStart').style.display='flex';
+      document.getElementById('testArea').innerHTML='';
+    }
     const typingTexts={
       beginner:'asdf jkl; asdf jkl; fdsa ;lkj asdf jkl; a s d f j k l ; dad sad lad ask flask glad',
       letters:'The quick brown fox jumps over the lazy dog. Practice every letter carefully and keep a steady rhythm.',
